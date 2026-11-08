@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{08E9D997-16A2-48AB-85C0-A2C9410D9D06}|TheThird\\TheThird.vcxproj|D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{08E9D997-16A2-48AB-85C0-A2C9410D9D06}|TheThird\\TheThird.vcxproj|solutionrelative:TheThird\\TheThird.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08E9D997-16A2-48AB-85C0-A2C9410D9D06}|TheThird\\TheThird.vcxproj|D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u008D 9$  \u0022     ",
+      "RelativeMoniker": "D:0:0:{08E9D997-16A2-48AB-85C0-A2C9410D9D06}|TheThird\\TheThird.vcxproj|solutionrelative:TheThird\\TheThird.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u008D 9$  \u0022     "
     }
   ],
   "DocumentGroupContainers": [
@@ -14,17 +18,28 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TheThird.rc - IDC_THETHIRD - Menu",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.rc",
+              "RelativeDocumentMoniker": "TheThird\\TheThird.rc",
+              "ToolTip": "D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.rc - IDC_THETHIRD - Menu",
+              "RelativeToolTip": "TheThird\\TheThird.rc - IDC_THETHIRD - Menu",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-11-04T15:34:35.533Z"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "TheThird.cpp",
               "DocumentMoniker": "D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.cpp",
               "RelativeDocumentMoniker": "TheThird\\TheThird.cpp",
-              "ToolTip": "D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.cpp",
-              "RelativeToolTip": "TheThird\\TheThird.cpp",
-              "ViewState": "AgIAANQAAAAAAAAAAAAqwOcAAAA6AAAAAAAAAA==",
+              "ToolTip": "D:\\All_studies_files\\POVS\\TheThird\\TheThird\\TheThird.cpp*",
+              "RelativeToolTip": "TheThird\\TheThird.cpp*",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-26T14:38:59.066Z",
               "EditorCaption": ""

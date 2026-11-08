@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{EBCC4870-D7BF-441F-84A4-5F4B048940AF}|TheFifth\\TheFifth.vcxproj|D:\\All_studies_files\\POVS\\TheFifth\\TheFifth\\TheFifth.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{EBCC4870-D7BF-441F-84A4-5F4B048940AF}|TheFifth\\TheFifth.vcxproj|solutionrelative:TheFifth\\TheFifth.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBCC4870-D7BF-441F-84A4-5F4B048940AF}|TheFifth\\TheFifth.vcxproj|D:\\All_studies_files\\POVS\\TheFifth\\TheFifth\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{EBCC4870-D7BF-441F-84A4-5F4B048940AF}|TheFifth\\TheFifth.vcxproj|solutionrelative:TheFifth\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +18,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Resource.h",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\TheFifth\\TheFifth\\Resource.h",
+              "RelativeDocumentMoniker": "TheFifth\\Resource.h",
+              "ToolTip": "D:\\All_studies_files\\POVS\\TheFifth\\TheFifth\\Resource.h",
+              "RelativeToolTip": "TheFifth\\Resource.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-05T15:47:52.496Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -24,7 +41,7 @@
               "RelativeDocumentMoniker": "TheFifth\\TheFifth.cpp",
               "ToolTip": "D:\\All_studies_files\\POVS\\TheFifth\\TheFifth\\TheFifth.cpp*",
               "RelativeToolTip": "TheFifth\\TheFifth.cpp*",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAAAHcAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAN4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-01T14:02:24.499Z",
               "EditorCaption": ""
