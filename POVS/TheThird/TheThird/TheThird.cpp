@@ -171,7 +171,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
         scrollinfo.fMask = SIF_POS;
         ::SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
-        ::GetScrollInfo(hWnd, SB_VERT, &scrollinfo);
 
         if (scrollinfo.nPos != oldPos) {
             ::ScrollWindow(hWnd, 0, oldPos - scrollinfo.nPos, NULL, NULL);
