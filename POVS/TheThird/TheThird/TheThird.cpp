@@ -105,6 +105,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_KEYDOWN:
     {
         switch (wParam) {
+            // ????????????
         case VK_UP:    ::SendMessage(hWnd, WM_VSCROLL, SB_LINEUP, 0); return 0; // VIRTUAL KEY
         case VK_DOWN:  ::SendMessage(hWnd, WM_VSCROLL, SB_LINEDOWN, 0); return 0;
         case VK_PRIOR: ::SendMessage(hWnd, WM_VSCROLL, SB_PAGEUP, 0); return 0;
