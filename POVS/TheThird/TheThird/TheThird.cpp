@@ -25,14 +25,14 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
     wndclass.hInstance = hInstance;
     wndclass.lpszClassName = szClass;
     wndclass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    wndclass.lpszMenuName = MAKEINTRESOURCE(IDC_WINDOWSPROJECT1);
+    wndclass.lpszMenuName = MAKEINTRESOURCE(IDC_THETHIRD);
 
     if (!::RegisterClass(&wndclass)) {
         return -1;
     }
 
     AppState state = {};
-    srand(GetTickCount64());
+    srand((unsigned int)GetTickCount64());
 
     for (int i = 0; i < K_POINTS; ++i) {
         state.points[i].x = rand() % M_WIDTH;
@@ -71,11 +71,17 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         SCROLLINFO scrollinfo = {};
         scrollinfo.cbSize = sizeof(scrollinfo);
         scrollinfo.fMask = SIF_RANGE;
-        scrollinfo.nMax = M_WIDTH - GET_X_LPARAM(lParam);
+
+        int clientW = GET_X_LPARAM(lParam);
+        int clientH = GET_Y_LPARAM(lParam);
+
+        scrollinfo.nMax = (M_WIDTH > clientW) ? (M_WIDTH - clientW) : 0;
         ::SetScrollInfo(hWnd, SB_HORZ, &scrollinfo, TRUE);
 
-        scrollinfo.nMax = N_HEIGHT - GET_Y_LPARAM(lParam);
+        scrollinfo.nMax = (N_HEIGHT > clientH) ? (N_HEIGHT - clientH) : 0;
         ::SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
+
+        ::InvalidateRect(hWnd, NULL, TRUE);
         return 0;
     }
 
@@ -89,11 +95,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case ID_VIEW_SQUARES:
         case ID_VIEW_CIRCLES:
         {
-            BOOL clickedCircles = (LOWORD(wParam) == ID_VIEW_CIRCLES);
             HMENU hMenu = ::GetMenu(hWnd);
+            int clickedItem = LOWORD(wParam);
 
-            ::EnableMenuItem(hMenu, ID_VIEW_SQUARES, MF_BYCOMMAND | (clickedCircles ? MF_ENABLED : MF_GRAYED));
-            ::EnableMenuItem(hMenu, ID_VIEW_CIRCLES, MF_BYCOMMAND | (clickedCircles ? MF_GRAYED : MF_ENABLED));
+            // Вычисляем "соседний" пункт меню
+            int otherItem = (clickedItem == ID_VIEW_CIRCLES) ? ID_VIEW_SQUARES : ID_VIEW_CIRCLES;
+
+            // Тот, на который кликнули — глушим. Соседний — включаем.
+            ::EnableMenuItem(hMenu, clickedItem, MF_BYCOMMAND | MF_GRAYED);
+            ::EnableMenuItem(hMenu, otherItem, MF_BYCOMMAND | MF_ENABLED);
 
             ::InvalidateRect(hWnd, NULL, TRUE);
             break;
@@ -105,27 +115,37 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_KEYDOWN:
     {
         switch (wParam) {
-            // ????????????
-        case VK_UP:    ::SendMessage(hWnd, WM_VSCROLL, SB_LINEUP, 0); return 0; // VIRTUAL KEY
-        case VK_DOWN:  ::SendMessage(hWnd, WM_VSCROLL, SB_LINEDOWN, 0); return 0;
-        case VK_PRIOR: ::SendMessage(hWnd, WM_VSCROLL, SB_PAGEUP, 0); return 0;
-        case VK_NEXT:  ::SendMessage(hWnd, WM_VSCROLL, SB_PAGEDOWN, 0); return 0;
-        case VK_LEFT:  ::SendMessage(hWnd, WM_HSCROLL, SB_LINELEFT, 0); return 0;
-        case VK_RIGHT: ::SendMessage(hWnd, WM_HSCROLL, SB_LINERIGHT, 0); return 0;
-        case VK_HOME:  ::SendMessage(hWnd, WM_HSCROLL, SB_LEFT, 0); return 0;
-        case VK_END:   ::SendMessage(hWnd, WM_HSCROLL, SB_RIGHT, 0); return 0;
+        case VK_UP:    ::PostMessage(hWnd, WM_VSCROLL, SB_LINEUP, 0); break;
+        case VK_DOWN:  ::PostMessage(hWnd, WM_VSCROLL, SB_LINEDOWN, 0); break;
+        case VK_PRIOR: ::PostMessage(hWnd, WM_VSCROLL, SB_PAGEUP, 0); break;
+        case VK_NEXT:  ::PostMessage(hWnd, WM_VSCROLL, SB_PAGEDOWN, 0); break;
+        case VK_LEFT:  ::PostMessage(hWnd, WM_HSCROLL, SB_LINELEFT, 0); break;
+        case VK_RIGHT: ::PostMessage(hWnd, WM_HSCROLL, SB_LINERIGHT, 0); break;
+        case VK_HOME:  ::PostMessage(hWnd, WM_HSCROLL, SB_LEFT, 0); break;
+        case VK_END:   ::PostMessage(hWnd, WM_HSCROLL, SB_RIGHT, 0); break;
         }
         break;
     }
 
+    case WM_MOUSEWHEEL:
+    {
+        short zDelta = GET_WHEEL_DELTA_WPARAM(wParam);
+
+        if (::GetKeyState(VK_SHIFT) < 0) {
+            ::PostMessage(hWnd, WM_HSCROLL, (zDelta > 0) ? SB_LINELEFT : SB_LINERIGHT, 0);
+        }
+        else {
+            ::PostMessage(hWnd, WM_VSCROLL, (zDelta > 0) ? SB_LINEUP : SB_LINEDOWN, 0);
+        }
+        return 0;
+    }
+
     case WM_HSCROLL:
     {
-        AppState* pState = (AppState*)::GetWindowLongPtr(hWnd, GWLP_USERDATA);
-        if (!pState) return 0;
-
         SCROLLINFO scrollinfo = {};
         scrollinfo.cbSize = sizeof(scrollinfo);
         scrollinfo.fMask = SIF_ALL;
+        // Убрали ошибочный SetScrollInfo отсюда!
         ::GetScrollInfo(hWnd, SB_HORZ, &scrollinfo);
 
         int oldPos = scrollinfo.nPos;
@@ -134,8 +154,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case SB_RIGHT:      scrollinfo.nPos = scrollinfo.nMax; break;
         case SB_LINELEFT:   scrollinfo.nPos -= 20; break;
         case SB_LINERIGHT:  scrollinfo.nPos += 20; break;
-        case SB_PAGELEFT:   scrollinfo.nPos -= scrollinfo.nPage; break;
-        case SB_PAGERIGHT:  scrollinfo.nPos += scrollinfo.nPage; break;
+        case SB_PAGELEFT:   scrollinfo.nPos -= 200; break;
+        case SB_PAGERIGHT:  scrollinfo.nPos += 200; break;
         case SB_THUMBTRACK: scrollinfo.nPos = scrollinfo.nTrackPos; break;
         }
 
@@ -151,9 +171,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     case WM_VSCROLL:
     {
-        AppState* pState = (AppState*)::GetWindowLongPtr(hWnd, GWLP_USERDATA);
-        if (!pState) return 0;
-
         SCROLLINFO scrollinfo = {};
         scrollinfo.cbSize = sizeof(scrollinfo);
         scrollinfo.fMask = SIF_ALL;
@@ -165,13 +182,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case SB_BOTTOM:     scrollinfo.nPos = scrollinfo.nMax; break;
         case SB_LINEUP:     scrollinfo.nPos -= 20; break;
         case SB_LINEDOWN:   scrollinfo.nPos += 20; break;
-        case SB_PAGEUP:     scrollinfo.nPos -= scrollinfo.nPage; break;
-        case SB_PAGEDOWN:   scrollinfo.nPos += scrollinfo.nPage; break;
+        case SB_PAGEUP:     scrollinfo.nPos -= 200; break;
+        case SB_PAGEDOWN:   scrollinfo.nPos += 200; break;
         case SB_THUMBTRACK: scrollinfo.nPos = scrollinfo.nTrackPos; break;
         }
 
         scrollinfo.fMask = SIF_POS;
         ::SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
+        ::GetScrollInfo(hWnd, SB_VERT, &scrollinfo);
 
         if (scrollinfo.nPos != oldPos) {
             ::ScrollWindow(hWnd, 0, oldPos - scrollinfo.nPos, NULL, NULL);

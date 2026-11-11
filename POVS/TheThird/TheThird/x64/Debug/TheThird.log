@@ -1,5 +1,4 @@
 ﻿  TheThird.cpp
-D:\All_studies_files\POVS\TheThird\TheThird\TheThird.cpp(36,25): warning C4244: аргумент: преобразование "ULONGLONG" в "unsigned int", возможна потеря данных
+D:\All_studies_files\POVS\TheThird\TheThird\TheThird.cpp(44,14): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
 D:\All_studies_files\POVS\TheThird\TheThird\TheThird.cpp(45,14): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
-D:\All_studies_files\POVS\TheThird\TheThird\TheThird.cpp(46,14): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
   TheThird.vcxproj -> D:\All_studies_files\POVS\TheThird\x64\Debug\TheThird.exe
