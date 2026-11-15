@@ -1,290 +1,229 @@
 import java.util.Scanner;
-import java.util.Vector;
+import java.util.Stack;
 
-/**
- * Класс Third: стек символов (LIFO) на основе Vector
- * и решение задачи "ввести последовательность символов
- * и вывести ее в обратном порядке".
- * Vector лежит внутри класса как закрытое поле (композиция),
- * поэтому снаружи доступны только методы стека, а не все методы Vector.
- */
-public class Third {
-    // Один Scanner на все объекты класса, чтобы не было проблем с буфером ввода
-    private static final Scanner scanner = new Scanner(System.in);
+public class ThirdSecond {
+    private Stack<Character> stack;
+    private final Scanner scanner = new Scanner(System.in);
 
-    private Vector<Character> data;   // элементы стека, вершина - в конце вектора
-
-    // ---------- Конструкторы ----------
-
-    // 1. По умолчанию
-    public Third() {
-        this.data = new Vector<Character>();
+    public ThirdSecond() {
+        this.stack = new Stack<>();
     }
 
-    // 2. С параметром (начальная вместимость)
-    public Third(int capacity) {
-        if (capacity <= 0) {
-            this.data = new Vector<Character>();
-        } else {
-            this.data = new Vector<Character>(capacity);
+    public ThirdSecond(Stack<Character> stack) {
+        this.stack = new Stack<>();
+        if (stack != null && !stack.isEmpty()) {
+            this.stack.addAll(stack);
         }
     }
 
-    // 3. Копирования (создается новый вектор, общих данных у объектов нет)
-    public Third(Third other) {
-        this.data = new Vector<Character>(other.data);
+    public ThirdSecond(ThirdSecond other) {
+        this.stack = new Stack<>();
+        if (other != null && other.stack != null) {
+            this.stack.addAll(other.stack);
+        }
     }
 
-    // ---------- Геттеры ----------
-
-    public int getSize() {
-        return data.size();
+    public Stack<Character> getStack() {
+        return stack;
     }
 
-    public int getCapacity() {
-        return data.capacity();
+    public void setStack(Stack<Character> stack) {
+        this.stack = new Stack<>();
+        if (stack != null) {
+            this.stack.addAll(stack);
+        }
     }
 
-    // Возвращаем копию, чтобы снаружи нельзя было испортить стек
-    public Vector<Character> getData() {
-        return new Vector<Character>(data);
+    public int input(String text) {
+        stack.clear();
+        return pushText(text);
     }
 
-    // ---------- Сеттеры ----------
+    public int pushText(String text) {
+        if (text == null) {
+            return 0;
+        }
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
+        }
+        return text.length();
+    }
 
-    // Меняет вместимость. Нельзя сделать меньше, чем элементов в стеке.
-    public boolean setCapacity(int newCapacity) {
-        if (newCapacity < data.size() || newCapacity <= 0) {
+    public void push(char c) {
+        stack.push(c);
+    }
+
+    public boolean pushChar(Character c) {
+        if (c == null) {
             return false;
         }
-        Vector<Character> newData = new Vector<Character>(newCapacity);
-        newData.addAll(data);
-        data = newData;
+        stack.push(c);
         return true;
     }
 
-    // Заменяет содержимое стека переданным вектором (первый элемент - дно стека)
-    public void setData(Vector<Character> newData) {
-        if (newData == null) {
-            clear();
+    public Character pop() {
+        if (!stack.empty()) {
+            return stack.pop();
+        }
+        return null;
+    }
+
+    public Character peek() {
+        if (!stack.empty()) {
+            return stack.peek();
+        }
+        return null;
+    }
+
+    public boolean isStackEmpty() {
+        return stack.empty();
+    }
+
+    public int search(char c) {
+        return stack.search(c);
+    }
+
+    public int searchChar(Character c) {
+        if (c == null) {
+            return -1;
+        }
+        return stack.search(c);
+    }
+
+    public void clearStack() {
+        stack.clear();
+    }
+
+    public String readString(String text) {
+        System.out.print(text);
+        return scanner.nextLine();
+    }
+
+    public Character readChar(String text) {
+        String s = readString(text);
+        if (s.length() == 1) {
+            return s.charAt(0);
+        }
+        System.out.println("Нужно ввести ровно один символ.");
+        return null;
+    }
+
+    public int readChoice() {
+        System.out.print("Ваш выбор: ");
+        if (scanner.hasNextInt()) {
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+            return choice;
+        }
+        scanner.nextLine();
+        return -1;
+    }
+
+    public void printStack() {
+        if (stack.empty()) {
+            System.out.println("Стек пуст.");
+        } else {
+            System.out.println("Содержимое стека: " + stack);
+        }
+    }
+
+    public void printReversed() {
+        if (stack.empty()) {
+            System.out.println("Стек пуст.");
             return;
         }
-        data = new Vector<Character>(newData);
+        Stack<Character> copyStack = new Stack<>();
+        copyStack.addAll(this.stack);
+
+        System.out.print("Последовательность в обратном порядке: ");
+        while (!copyStack.empty()) {
+            System.out.print(copyStack.pop());
+        }
+        System.out.println();
     }
 
-    // ---------- Операции стека ----------
-
-    public void push(char item) {
-        data.addElement(item);
-    }
-
-    public char pop() {
-        checkNotEmpty();
-        char top = data.lastElement();
-        data.removeElementAt(data.size() - 1);
-        return top;
-    }
-
-    public char peek() {
-        checkNotEmpty();
-        return data.lastElement();
-    }
-
-    public boolean isEmpty() {
-        return data.isEmpty();
-    }
-
-    public void clear() {
-        data.clear();
-    }
-
-    private void checkNotEmpty() {
-        if (isEmpty()) {
-            throw new IllegalStateException("Стек пуст");
+    public void printTop(Character top) {
+        if (top == null) {
+            System.out.println("Стек пуст.");
+        } else {
+            System.out.println("Верхний элемент: " + top);
         }
     }
 
-    @Override
-    public String toString() {
-        return data.toString();
+    public void printAdded(int count) {
+        if (count > 0) {
+            System.out.println("Добавлено символов: " + count + ".");
+        } else {
+            System.out.println("Ничего не добавлено.");
+        }
     }
 
-    // ---------- Меню ----------
+    public void printPushResult(boolean added) {
+        if (added) {
+            System.out.println("Символ добавлен.");
+        } else {
+            System.out.println("Символ не добавлен.");
+        }
+    }
+
+    public void printSearchResult(int position) {
+        if (position != -1) {
+            System.out.println("Глубина символа от вершины: " + position);
+        } else {
+            System.out.println("Символ не найден (результат -1).");
+        }
+    }
+
+    public void printCleared() {
+        System.out.println("Стек очищен.");
+    }
 
     public void menu() {
         boolean running = true;
+
         while (running) {
-            showMenu();
+            System.out.println("\n\tМЕНЮ");
+            System.out.println("1. Ввести последовательность символов");
+            System.out.println("2. Добавить один символ в стек");
+            System.out.println("3. Показать текущий стек");
+            System.out.println("4. Вывести последовательность в обратном порядке");
+            System.out.println("5. Посмотреть верхний элемент");
+            System.out.println("6. Найти глубину символа");
+            System.out.println("7. Очистить стек");
+            System.out.println("0. Выход");
+
             int choice = readChoice();
+
             switch (choice) {
                 case 1:
-                    inputSequence();
+                    printAdded(input(readString("Введите строку: ")));
                     break;
                 case 2:
-                    showOriginal();
+                    printPushResult(pushChar(readChar("Введите один символ: ")));
                     break;
                 case 3:
-                    showReversed();
+                    printStack();
                     break;
                 case 4:
-                    pushSymbol();
+                    printReversed();
                     break;
                 case 5:
-                    popSymbol();
+                    printTop(peek());
                     break;
                 case 6:
-                    showTop();
+                    printSearchResult(searchChar(readChar("Введите символ для поиска: ")));
                     break;
                 case 7:
-                    showCopyDemo();
-                    break;
-                case 8:
-                    showInfo();
-                    break;
-                case 9:
                     clearStack();
+                    printCleared();
                     break;
                 case 0:
                     running = false;
                     System.out.println("Выход из программы.");
                     break;
                 default:
-                    System.out.println("Нет такого пункта, попробуйте еще раз.");
+                    System.out.println("Неверный пункт меню.");
             }
         }
-    }
-
-    private void showMenu() {
-        System.out.println();
-        System.out.println("===== Стек: обратный порядок символов =====");
-        System.out.println("1 - Ввести последовательность символов");
-        System.out.println("2 - Показать исходную последовательность");
-        System.out.println("3 - Вывести в обратном порядке");
-        System.out.println("4 - Добавить символ в стек (push)");
-        System.out.println("5 - Удалить верхний символ (pop)");
-        System.out.println("6 - Показать верхний символ (peek)");
-        System.out.println("7 - Создать копию стека (конструктор копирования)");
-        System.out.println("8 - Информация о стеке (размер, вместимость)");
-        System.out.println("9 - Очистить стек");
-        System.out.println("0 - Выход");
-        System.out.print("Ваш выбор: ");
-    }
-
-    private int readChoice() {
-        String line = scanner.nextLine().trim();
-        try {
-            return Integer.parseInt(line);
-        } catch (NumberFormatException e) {
-            return -1;
-        }
-    }
-
-    // ---------- Шаги решения задачи ----------
-
-    // Шаг 1: ввод строки пользователем
-    private void inputSequence() {
-        System.out.print("Введите последовательность символов: ");
-        String text = scanner.nextLine();
-        clear();
-        fillStack(text);
-        System.out.println("Записано символов: " + getSize());
-    }
-
-    // Шаг 2: запись символов в стек
-    private void fillStack(String text) {
-        for (int i = 0; i < text.length(); i++) {
-            push(text.charAt(i));
-        }
-    }
-
-    // Шаг 3: сборка строки в обратном порядке.
-    // Работаем с копией, чтобы исходный стек не пострадал.
-    private String buildReversed() {
-        Third copy = new Third(this);
-        StringBuilder sb = new StringBuilder();
-        while (!copy.isEmpty()) {
-            sb.append(copy.pop());
-        }
-        return sb.toString();
-    }
-
-    // Строка в исходном порядке (от дна стека к вершине)
-    private String buildOriginal() {
-        StringBuilder sb = new StringBuilder();
-        for (char c : data) {
-            sb.append(c);
-        }
-        return sb.toString();
-    }
-
-    // Шаг 4: вывод результата
-    private void showReversed() {
-        if (isStackEmpty()) {
-            return;
-        }
-        System.out.println("Исходная:  " + buildOriginal());
-        System.out.println("Обратная:  " + buildReversed());
-    }
-
-    private void showOriginal() {
-        if (isStackEmpty()) {
-            return;
-        }
-        System.out.println("Исходная последовательность: " + buildOriginal());
-    }
-
-    // ---------- Дополнительные действия меню ----------
-
-    private void pushSymbol() {
-        System.out.print("Введите символ: ");
-        String line = scanner.nextLine();
-        if (line.isEmpty()) {
-            System.out.println("Ничего не введено.");
-            return;
-        }
-        push(line.charAt(0));
-        System.out.println("Добавлен символ '" + line.charAt(0) + "'");
-    }
-
-    private void popSymbol() {
-        if (isStackEmpty()) {
-            return;
-        }
-        System.out.println("Удален символ '" + pop() + "'");
-    }
-
-    private void showTop() {
-        if (isStackEmpty()) {
-            return;
-        }
-        System.out.println("Верхний символ: '" + peek() + "'");
-    }
-
-    private void showCopyDemo() {
-        Third copy = new Third(this);
-        System.out.println("Оригинал: " + this);
-        System.out.println("Копия:    " + copy);
-        copy.clear();
-        System.out.println("Копию очистили. Оригинал остался: " + this);
-    }
-
-    private void showInfo() {
-        System.out.println("Размер: " + getSize());
-        System.out.println("Вместимость: " + getCapacity());
-        System.out.println("Содержимое: " + this);
-    }
-
-    private void clearStack() {
-        clear();
-        System.out.println("Стек очищен.");
-    }
-
-    // Проверка на пустоту с сообщением пользователю
-    private boolean isStackEmpty() {
-        if (isEmpty()) {
-            System.out.println("Стек пуст. Сначала введите последовательность (пункт 1).");
-            return true;
-        }
-        return false;
     }
 }

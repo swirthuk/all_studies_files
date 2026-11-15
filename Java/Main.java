@@ -1,7 +1,9 @@
 
 public class Main {
     public static void main(String args[]) {
-        Second thirdLab = new Second();
-        thirdLab.menu();
+        //ThirdSecond task = new ThirdSecond();
+        //task.menu();
+        Fourth task = new Fourth();
+        task.menu();
     }
 }

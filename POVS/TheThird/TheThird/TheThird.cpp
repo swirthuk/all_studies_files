@@ -2,7 +2,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define M_WIDTH 3000
 #define N_HEIGHT 2000
-#define K_POINTS 500
+#define K_POINTS 50000
 #define RADIUS 50
 
 #include <Windows.h>
@@ -98,10 +98,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             HMENU hMenu = ::GetMenu(hWnd);
             int clickedItem = LOWORD(wParam);
 
-            // Вычисляем "соседний" пункт меню
             int otherItem = (clickedItem == ID_VIEW_CIRCLES) ? ID_VIEW_SQUARES : ID_VIEW_CIRCLES;
 
-            // Тот, на который кликнули — глушим. Соседний — включаем.
             ::EnableMenuItem(hMenu, clickedItem, MF_BYCOMMAND | MF_GRAYED);
             ::EnableMenuItem(hMenu, otherItem, MF_BYCOMMAND | MF_ENABLED);
 
@@ -127,25 +125,24 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         break;
     }
 
-    case WM_MOUSEWHEEL:
-    {
-        short zDelta = GET_WHEEL_DELTA_WPARAM(wParam);
+    //case WM_MOUSEWHEEL:
+    //{
+    //    short zDelta = GET_WHEEL_DELTA_WPARAM(wParam);
 
-        if (::GetKeyState(VK_SHIFT) < 0) {
-            ::PostMessage(hWnd, WM_HSCROLL, (zDelta > 0) ? SB_LINELEFT : SB_LINERIGHT, 0);
-        }
-        else {
-            ::PostMessage(hWnd, WM_VSCROLL, (zDelta > 0) ? SB_LINEUP : SB_LINEDOWN, 0);
-        }
-        return 0;
-    }
+    //    if (::GetKeyState(VK_SHIFT) < 0) {
+    //        ::PostMessage(hWnd, WM_HSCROLL, (zDelta > 0) ? SB_LINELEFT : SB_LINERIGHT, 0);
+    //    }
+    //    else {
+    //        ::PostMessage(hWnd, WM_VSCROLL, (zDelta > 0) ? SB_LINEUP : SB_LINEDOWN, 0);
+    //    }
+    //    return 0;
+    //}
 
     case WM_HSCROLL:
     {
         SCROLLINFO scrollinfo = {};
         scrollinfo.cbSize = sizeof(scrollinfo);
         scrollinfo.fMask = SIF_ALL;
-        // Убрали ошибочный SetScrollInfo отсюда!
         ::GetScrollInfo(hWnd, SB_HORZ, &scrollinfo);
 
         int oldPos = scrollinfo.nPos;
