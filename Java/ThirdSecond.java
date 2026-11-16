@@ -1,18 +1,25 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import java.util.Stack;
 
 public class ThirdSecond {
     private Stack<Character> stack;
+    private final List<String> history = new ArrayList<>();
     private final Scanner scanner = new Scanner(System.in);
 
     public ThirdSecond() {
         this.stack = new Stack<>();
+        history.add("Создан пустой стек.");
     }
 
     public ThirdSecond(Stack<Character> stack) {
         this.stack = new Stack<>();
         if (stack != null && !stack.isEmpty()) {
             this.stack.addAll(stack);
+            history.add("Создан стек из коллекции: " + this.stack);
+        } else {
+            history.add("Создан пустой стек.");
         }
     }
 
@@ -20,6 +27,9 @@ public class ThirdSecond {
         this.stack = new Stack<>();
         if (other != null && other.stack != null) {
             this.stack.addAll(other.stack);
+            history.add("Создана копия стека: " + this.stack);
+        } else {
+            history.add("Создан пустой стек.");
         }
     }
 
@@ -32,10 +42,16 @@ public class ThirdSecond {
         if (stack != null) {
             this.stack.addAll(stack);
         }
+        history.add("Установлен новый стек: " + this.stack);
+    }
+
+    public List<String> getHistory() {
+        return new ArrayList<>(history);
     }
 
     public int input(String text) {
         stack.clear();
+        history.add("Стек очищен перед вводом новой строки.");
         return pushText(text);
     }
 
@@ -46,24 +62,29 @@ public class ThirdSecond {
         for (int i = 0; i < text.length(); i++) {
             stack.push(text.charAt(i));
         }
+        history.add("Добавлена строка \"" + text + "\". Текущий стек: " + stack);
         return text.length();
     }
 
     public void push(char c) {
         stack.push(c);
+        history.add("Добавлен символ '" + c + "'. Текущий стек: " + stack);
     }
 
-    public boolean pushChar(Character c) {
+    public boolean pushChar(Character c) { // зачем тут второй такой же метод?
         if (c == null) {
             return false;
         }
         stack.push(c);
+        history.add("Добавлен символ '" + c + "'. Текущий стек: " + stack);
         return true;
     }
 
     public Character pop() {
         if (!stack.empty()) {
-            return stack.pop();
+            Character temp = stack.pop();
+            history.add("Извлечен верхний символ '" + temp + "'. Текущий стек: " + stack);
+            return temp;
         }
         return null;
     }
@@ -92,6 +113,12 @@ public class ThirdSecond {
 
     public void clearStack() {
         stack.clear();
+        history.add("Стек полностью очищен.");
+    }
+
+    public void clearHistory() {
+        history.clear();
+        history.add("История операций очищена.");
     }
 
     public String readString(String text) {
@@ -99,10 +126,10 @@ public class ThirdSecond {
         return scanner.nextLine();
     }
 
-    public Character readChar(String text) {
-        String s = readString(text);
-        if (s.length() == 1) {
-            return s.charAt(0);
+    public Character readChar(String text) { // зачем этот метод?
+        String str = readString(text);
+        if (str.length() == 1) {
+            return str.charAt(0);
         }
         System.out.println("Нужно ввести ровно один символ.");
         return null;
@@ -130,16 +157,39 @@ public class ThirdSecond {
     public void printReversed() {
         if (stack.empty()) {
             System.out.println("Стек пуст.");
+            history.add("Попытка обратного вывода: стек пуст.");
             return;
         }
+
         Stack<Character> copyStack = new Stack<>();
         copyStack.addAll(this.stack);
 
+        StringBuilder result = new StringBuilder(); // ???
+        history.add("\tНачало обратного вывода.");
+
         System.out.print("Последовательность в обратном порядке: ");
+        int step = 1;
         while (!copyStack.empty()) {
-            System.out.print(copyStack.pop());
+            char poppedChar = copyStack.pop();
+            result.append(poppedChar);
+            System.out.print(poppedChar);
+
+            history.add(String.format("Шаг %d: извлечен '%c' | результат: \"%s\" | остаток: %s",
+                    step++, poppedChar, result, copyStack));
         }
         System.out.println();
+        history.add("Завершено. Обратный порядок: \"" + result + "\"");
+    }
+
+    public void printHistory() {
+        if (history.isEmpty()) {
+            System.out.println("История пуста.");
+            return;
+        }
+        System.out.println("\n\tИстория");
+        for (int i = 0; i < history.size(); i++) {
+            System.out.println((i + 1) + ". " + history.get(i));
+        }
     }
 
     public void printTop(Character top) {
@@ -190,6 +240,8 @@ public class ThirdSecond {
             System.out.println("5. Посмотреть верхний элемент");
             System.out.println("6. Найти глубину символа");
             System.out.println("7. Очистить стек");
+            System.out.println("8. Показать историю изменений");
+            System.out.println("9. Очистить историю");
             System.out.println("0. Выход");
 
             int choice = readChoice();
@@ -216,6 +268,13 @@ public class ThirdSecond {
                 case 7:
                     clearStack();
                     printCleared();
+                    break;
+                case 8:
+                    printHistory();
+                    break;
+                case 9:
+                    clearHistory();
+                    System.out.println("История очищена.");
                     break;
                 case 0:
                     running = false;
