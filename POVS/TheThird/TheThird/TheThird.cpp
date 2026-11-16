@@ -2,7 +2,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define M_WIDTH 3000
 #define N_HEIGHT 2000
-#define K_POINTS 50000
+#define K_POINTS 500
 #define RADIUS 50
 
 #include <Windows.h>
@@ -75,6 +75,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         int clientW = GET_X_LPARAM(lParam);
         int clientH = GET_Y_LPARAM(lParam);
 
+        // scrollinfo.nMin = 0 and scrollinfo.nMax = M_WIDTH - clientW; <- пометка на будущее
         scrollinfo.nMax = (M_WIDTH > clientW) ? (M_WIDTH - clientW) : 0;
         ::SetScrollInfo(hWnd, SB_HORZ, &scrollinfo, TRUE);
 
@@ -119,8 +120,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case VK_NEXT:  ::PostMessage(hWnd, WM_VSCROLL, SB_PAGEDOWN, 0); break;
         case VK_LEFT:  ::PostMessage(hWnd, WM_HSCROLL, SB_LINELEFT, 0); break;
         case VK_RIGHT: ::PostMessage(hWnd, WM_HSCROLL, SB_LINERIGHT, 0); break;
-        case VK_HOME:  ::PostMessage(hWnd, WM_HSCROLL, SB_LEFT, 0); break;
-        case VK_END:   ::PostMessage(hWnd, WM_HSCROLL, SB_RIGHT, 0); break;
+        case VK_HOME:  ::PostMessage(hWnd, WM_HSCROLL, SB_TOP, 0); break;
+        case VK_END:   ::PostMessage(hWnd, WM_HSCROLL, SB_BOTTOM, 0); break;
         }
         break;
     }
