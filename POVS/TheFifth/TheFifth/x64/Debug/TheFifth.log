@@ -1,2 +1,4 @@
 ﻿  TheFifth.cpp
+D:\All_studies_files\POVS\TheFifth\TheFifth\TheFifth.cpp(80,21): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
+D:\All_studies_files\POVS\TheFifth\TheFifth\TheFifth.cpp(81,22): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
   TheFifth.vcxproj -> D:\All_studies_files\POVS\TheFifth\x64\Debug\TheFifth.exe
