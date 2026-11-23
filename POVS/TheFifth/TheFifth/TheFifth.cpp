@@ -1,7 +1,7 @@
-﻿#define  STRICT
-#define  WIN32_LEAN_AND_MEAN
+#define STRICT
+#define WIN32_LEAN_AND_MEAN
 #define TIMER_ID 1
-#define TIMER_INTERVAL 250 //мс
+#define TIMER_INTERVAL 50
 #define ROTATION_STEP 300
 #define FONT_SIZE_STEP 4
 #define MIN_FONT_SIZE 8
@@ -19,38 +19,6 @@ struct AppState
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
-BOOL IsRotationRunning(HMENU hMenu)
-{
-    UINT menuState = GetMenuState(hMenu, IDM_STOP, MF_BYCOMMAND);
-
-    if (menuState == (UINT)-1)
-    {
-        return FALSE;
-    }
-
-    return (menuState & MF_GRAYED) == 0;
-}
-
-BOOL UpdateAppFont(AppState* state)
-{
-    HFONT newFont = CreateFontIndirect(&state->font);
-
-    if (newFont == nullptr)
-    {
-        return FALSE;
-    }
-
-    HFONT oldFont = state->hFont;
-    state->hFont = newFont;
-
-    if (oldFont != nullptr)
-    {
-        DeleteObject(oldFont);
-    }
-
-    return 1;
-}
-
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
     WNDCLASS wc = {};
@@ -58,7 +26,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInstance;
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    wc.lpszMenuName = MAKEINTRESOURCE(IDC_THEFIFTH);
+    wc.lpszMenuName = MAKEINTRESOURCE(IDC_WINDOWSPROJECT1);
     wc.lpszClassName = _T("TheFifthClass");
 
     if (!RegisterClass(&wc))
@@ -83,7 +51,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     int windowX = (screenWidth - windowWidth) / 2;
     int windowY = (screenHeight - windowHeight) / 2;
 
-    HWND hWnd = CreateWindow(wc.lpszClassName, _T("Rotation"), WS_OVERLAPPEDWINDOW, // L"Rotation"
+    HWND hWnd = CreateWindow(wc.lpszClassName, _T("Rotation"), WS_OVERLAPPEDWINDOW,
         windowX, windowY, windowWidth, windowHeight, nullptr, nullptr, hInstance, &state);
 
     if (hWnd == nullptr)
@@ -128,7 +96,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
         if (state->hMenu == nullptr) return -1;
 
-        if (!UpdateAppFont(state)) return -1;
+        state->hFont = CreateFontIndirect(&state->font);
+
+        if (state->hFont == nullptr) return -1;
 
         EnableMenuItem(state->hMenu, ID_START, MF_BYCOMMAND | MF_ENABLED);
         EnableMenuItem(state->hMenu, IDM_STOP, MF_BYCOMMAND | MF_GRAYED);
@@ -146,13 +116,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
         {
         case ID_START:
         {
-            if (!IsRotationRunning(state->hMenu))
+            if (SetTimer(hWnd, TIMER_ID, TIMER_INTERVAL, nullptr) != 0)
             {
-                if (SetTimer(hWnd, TIMER_ID, TIMER_INTERVAL, nullptr) != 0)
-                {
-                    EnableMenuItem(state->hMenu, ID_START, MF_BYCOMMAND | MF_GRAYED);
-                    EnableMenuItem(state->hMenu, IDM_STOP, MF_BYCOMMAND | MF_ENABLED);
-                }
+                EnableMenuItem(state->hMenu, ID_START, MF_BYCOMMAND | MF_GRAYED);
+                EnableMenuItem(state->hMenu, IDM_STOP, MF_BYCOMMAND | MF_ENABLED);
             }
 
             return 0;
@@ -160,12 +127,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
         case IDM_STOP:
         {
-            if (IsRotationRunning(state->hMenu))
-            {
-                KillTimer(hWnd, TIMER_ID);
-                EnableMenuItem(state->hMenu, ID_START, MF_BYCOMMAND | MF_ENABLED);
-                EnableMenuItem(state->hMenu, IDM_STOP, MF_BYCOMMAND | MF_GRAYED);
-            }
+            KillTimer(hWnd, TIMER_ID);
+
+            EnableMenuItem(state->hMenu, ID_START, MF_BYCOMMAND | MF_ENABLED);
+            EnableMenuItem(state->hMenu, IDM_STOP, MF_BYCOMMAND | MF_GRAYED);
 
             return 0;
         }
@@ -182,7 +147,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
     case WM_TIMER:
     {
-        if (state == nullptr || !IsRotationRunning(state->hMenu) || wParam != TIMER_ID) return 0;
+        if (state == nullptr || wParam != TIMER_ID) return 0;
 
         LONG oldEscapement = state->font.lfEscapement;
         LONG oldOrientation = state->font.lfOrientation;
@@ -190,13 +155,27 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
         state->font.lfEscapement += ROTATION_STEP;
         state->font.lfEscapement %= 3600;
         state->font.lfOrientation = state->font.lfEscapement;
-        if (UpdateAppFont(state)) InvalidateRect(hWnd, nullptr, TRUE);
 
+        HFONT newFont = CreateFontIndirect(&state->font);
+
+        if (newFont != nullptr)
+        {
+            HFONT oldFont = state->hFont;
+            state->hFont = newFont;
+
+            if (oldFont != nullptr)
+            {
+                DeleteObject(oldFont);
+            }
+
+            InvalidateRect(hWnd, nullptr, TRUE);
+        }
         else
         {
             state->font.lfEscapement = oldEscapement;
             state->font.lfOrientation = oldOrientation;
         }
+
         return 0;
     }
 
@@ -206,8 +185,25 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
         LONG oldHeight = state->font.lfHeight;
         state->font.lfHeight += FONT_SIZE_STEP;
-        if (UpdateAppFont(state)) InvalidateRect(hWnd, nullptr, TRUE);
-        else state->font.lfHeight = oldHeight;
+
+        HFONT newFont = CreateFontIndirect(&state->font);
+
+        if (newFont != nullptr)
+        {
+            HFONT oldFont = state->hFont;
+            state->hFont = newFont;
+
+            if (oldFont != nullptr)
+            {
+                DeleteObject(oldFont);
+            }
+
+            InvalidateRect(hWnd, nullptr, TRUE);
+        }
+        else
+        {
+            state->font.lfHeight = oldHeight;
+        }
 
         return 0;
     }
@@ -215,16 +211,35 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     case WM_RBUTTONUP:
     {
         if (state == nullptr) return 0;
+
         if (state->font.lfHeight > MIN_FONT_SIZE)
         {
             LONG oldHeight = state->font.lfHeight;
             state->font.lfHeight -= FONT_SIZE_STEP;
 
-            if (state->font.lfHeight < MIN_FONT_SIZE) state->font.lfHeight = MIN_FONT_SIZE;
+            if (state->font.lfHeight < MIN_FONT_SIZE)
+            {
+                state->font.lfHeight = MIN_FONT_SIZE;
+            }
 
-            if (UpdateAppFont(state)) InvalidateRect(hWnd, nullptr, TRUE);
+            HFONT newFont = CreateFontIndirect(&state->font);
 
-            else state->font.lfHeight = oldHeight;
+            if (newFont != nullptr)
+            {
+                HFONT oldFont = state->hFont;
+                state->hFont = newFont;
+
+                if (oldFont != nullptr)
+                {
+                    DeleteObject(oldFont);
+                }
+
+                InvalidateRect(hWnd, nullptr, TRUE);
+            }
+            else
+            {
+                state->font.lfHeight = oldHeight;
+            }
         }
 
         return 0;
@@ -234,19 +249,21 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
         RECT rect;
         GetClientRect(hWnd, &rect);
-
         PAINTSTRUCT ps;
         HDC hdc = BeginPaint(hWnd, &ps);
 
         if (state != nullptr && state->hFont != nullptr)
         {
             SetTextAlign(hdc, TA_CENTER | TA_BASELINE);
+
             HFONT oldFont = (HFONT)SelectObject(hdc, state->hFont);
 
             if (oldFont != nullptr && oldFont != (HFONT)HGDI_ERROR)
             {
                 const TCHAR text[] = _T("Hot cheburek");
+
                 TextOut(hdc, rect.right / 2, rect.bottom / 2, text, lstrlen(text));
+
                 SelectObject(hdc, oldFont);
             }
         }
@@ -258,7 +275,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
     case WM_DESTROY:
     {
-        if (state != nullptr && IsRotationRunning(state->hMenu)) KillTimer(hWnd, TIMER_ID);
+        KillTimer(hWnd, TIMER_ID);
 
         if (state != nullptr && state->hFont != nullptr)
         {
