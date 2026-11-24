@@ -10,7 +10,6 @@ public class Fourth {
     private double t; // Текущее время
     private boolean isRunning; // Флаг состояния процесса
 
-    // Компоненты Swing
     private JFrame frame;
     private JPanel renderPanel;
     private JTextField qField;
@@ -18,7 +17,6 @@ public class Fourth {
     private JButton toggleButton;
     private Timer timer;
 
-    // а. 1. Конструктор по умолчанию
     public Fourth() {
         this.q = 250.0;
         this.w = 2.0;
@@ -26,7 +24,6 @@ public class Fourth {
         this.isRunning = false;
     }
 
-    // а. 2. Конструктор с параметрами
     public Fourth(double q, double w) {
         this.q = q > 0 ? q : 250.0;
         this.w = w;
@@ -34,7 +31,6 @@ public class Fourth {
         this.isRunning = false;
     }
 
-    // а. 3. Конструктор копирования
     public Fourth(Fourth other) {
         this.q = other.q;
         this.w = other.w;
@@ -42,7 +38,6 @@ public class Fourth {
         this.isRunning = other.isRunning;
     }
 
-    // б. Геттеры и сеттеры
     public double getQ() {
         return q;
     }
@@ -83,14 +78,10 @@ public class Fourth {
         this.isRunning = isRunning;
     }
 
-    // г. Методы для решения подзадач
-
-    // 1. Расчет расстояния точки от левого конца отрезка в момент времени t
     public double calculateDistance() {
         return (this.q * (1.0 + Math.cos(this.w * this.t))) / 2.0;
     }
 
-    // 2. Считывание и обновление параметров из текстовых полей окна
     public void applyParametersFromUI() {
         if (qField != null && wField != null) {
             try {
@@ -106,7 +97,6 @@ public class Fourth {
         }
     }
 
-    // 3. Отрисовка одного кадра сцены средствами Graphics2D и java.awt.geom
     public void drawScene() {
         if (renderPanel == null || !renderPanel.isShowing()) {
             return;
@@ -117,21 +107,17 @@ public class Fourth {
             return;
         }
 
-        // Очистка области рисования (по примеру из методички)
         renderPanel.update(gr);
         gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // Вычисляем координаты центра панели для размещения отрезка
         int startX = (int) ((renderPanel.getWidth() - this.q) / 2.0);
         int centerY = renderPanel.getHeight() / 2;
 
-        // Горизонтальный отрезок (используем готовый класс Line2D.Double)
         gr.setColor(Color.BLACK);
         gr.setStroke(new BasicStroke(2.0f));
         Line2D.Double segment = new Line2D.Double(startX, centerY, startX + this.q, centerY);
         gr.draw(segment);
 
-        // Колеблющаяся точка (используем готовый класс Ellipse2D.Double)
         double currentOffset = calculateDistance();
         double radius = 7.0;
         Ellipse2D.Double point = new Ellipse2D.Double(
@@ -146,7 +132,6 @@ public class Fourth {
         gr.dispose();
     }
 
-    // 4. Переключение состояния процесса (Пуск / Стоп)
     public void toggleSimulation() {
         if (timer == null) {
             return;
@@ -167,7 +152,6 @@ public class Fourth {
         }
     }
 
-    // 5. Инициализация и запуск графического окна Swing
     public void initGUI() {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
@@ -176,7 +160,6 @@ public class Fourth {
                 frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                 frame.setLayout(new BorderLayout());
 
-                // Верхняя панель с полями ввода и кнопкой
                 JPanel controlPanel = new JPanel(new FlowLayout());
                 controlPanel.add(new JLabel("Длина (q):"));
                 qField = new JTextField(String.valueOf(q), 6);
@@ -195,7 +178,6 @@ public class Fourth {
                 });
                 controlPanel.add(toggleButton);
 
-                // Основная панель для отрисовки колебаний
                 renderPanel = new JPanel();
                 renderPanel.setPreferredSize(new Dimension(500, 300));
                 renderPanel.setBackground(Color.WHITE);
@@ -206,7 +188,6 @@ public class Fourth {
                 frame.setLocationRelativeTo(null);
                 frame.setVisible(true);
 
-                // Таймер обновления кадра каждые 40 мс (~25 FPS)
                 timer = new Timer(40, new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
@@ -218,7 +199,6 @@ public class Fourth {
         });
     }
 
-    // 6. Вывод текущих параметров в консоль
     public void printStatus() {
         System.out.printf(
                 "Параметры: q = %.2f, w = %.2f, t = %.2f c | X(t) = %.2f | Запущено: %b%n",
@@ -226,7 +206,6 @@ public class Fourth {
         );
     }
 
-    // д. Меню управления через switch
     public void menu() {
         Scanner scanner = new Scanner(System.in);
         boolean exit = false;

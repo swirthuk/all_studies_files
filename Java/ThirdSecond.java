@@ -71,7 +71,7 @@ public class ThirdSecond {
         history.add("Добавлен символ '" + c + "'. Текущий стек: " + stack);
     }
 
-    public boolean pushChar(Character c) { // зачем тут второй такой же метод?
+    public boolean pushChar(Character c) {
         if (c == null) {
             return false;
         }
@@ -126,7 +126,7 @@ public class ThirdSecond {
         return scanner.nextLine();
     }
 
-    public Character readChar(String text) { // зачем этот метод?
+    public Character readChar(String text) {
         String str = readString(text);
         if (str.length() == 1) {
             return str.charAt(0);
@@ -154,6 +154,30 @@ public class ThirdSecond {
         }
     }
 
+    public String getReversedSequence() {
+        Stack<Character> copyStack = new Stack<>();
+        copyStack.addAll(this.stack);
+
+        StringBuilder result = new StringBuilder();
+
+        int step = 1;
+
+        while (!copyStack.empty()) {
+            char poppedChar = copyStack.pop();
+            result.append(poppedChar);
+
+            history.add(String.format(
+                    "Шаг %d: извлечен '%c' | результат: \"%s\" | остаток: %s",
+                    step++, poppedChar, result, copyStack));
+        }
+
+        String reversed = result.toString();
+
+        history.add("Завершено. Обратная последовательность: \"" + reversed + "\"");
+
+        return reversed;
+    }
+
     public void printReversed() {
         if (stack.empty()) {
             System.out.println("Стек пуст.");
@@ -161,24 +185,8 @@ public class ThirdSecond {
             return;
         }
 
-        Stack<Character> copyStack = new Stack<>();
-        copyStack.addAll(this.stack);
-
-        StringBuilder result = new StringBuilder(); // ???
-        history.add("\tНачало обратного вывода.");
-
-        System.out.print("Последовательность в обратном порядке: ");
-        int step = 1;
-        while (!copyStack.empty()) {
-            char poppedChar = copyStack.pop();
-            result.append(poppedChar);
-            System.out.print(poppedChar);
-
-            history.add(String.format("Шаг %d: извлечен '%c' | результат: \"%s\" | остаток: %s",
-                    step++, poppedChar, result, copyStack));
-        }
-        System.out.println();
-        history.add("Завершено. Обратный порядок: \"" + result + "\"");
+        System.out.println(
+                "Последовательность в обратном порядке: " + getReversedSequence());
     }
 
     public void printHistory() {
