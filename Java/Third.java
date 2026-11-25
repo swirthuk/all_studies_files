@@ -1,246 +1,264 @@
-import java.util.Scanner;
-import java.util.Stack;
 
-public class Third {
-    private Stack<Character> data;
-    private int maxCapacity;
+import java.util.*;
 
-    private static final Scanner input = new Scanner(System.in);
+public class ThirdSecond extends Stack<Character> {
 
-    public Third() {
-        this.data = new Stack<>();
-        this.maxCapacity = 100;
+    private List<String> history;
+
+    public ThirdSecond() {
+        super();
+        this.history = new ArrayList<>();
     }
 
-    public Third(String arrayStart, int capacity) {
-        this.data = new Stack<>();
-        this.maxCapacity = capacity > 0 ? capacity : 100;
-        if (arrayStart != null) {
-            pushSequence(arrayStart);
-        }
+    public ThirdSecond(String text) {
+        super();
+        this.history = new ArrayList<>();
+        pushText(text);
     }
 
-    public Third(Third other) {
-        this.data = new Stack<>();
-        this.maxCapacity = other != null ? other.maxCapacity : 100;
-        if (other != null && other.data != null) {
-            this.data.addAll(other.data);
-        }
+    public ThirdSecond(ThirdSecond other) {
+        super();
+        this.addAll(other);
+        this.history = new ArrayList<>(other.history);
     }
 
-    public Stack<Character> getData() {
+    public Stack<Character> getStack() {
         Stack<Character> copy = new Stack<>();
-        copy.addAll(this.data);
+        copy.addAll(this);
         return copy;
     }
 
-    public void setData(Stack<Character> data) {
-        if (data != null) {
-            this.data = new Stack<>();
-            for (Character ch : data) {
-                if (this.data.size() < this.maxCapacity) {
-                    this.data.push(ch);
-                }
-            }
+    public void setStack(Stack<Character> newStack) {
+        this.clear();
+        if (newStack != null) {
+            this.addAll(newStack);
         }
+        history.add("Стек изменён");
     }
 
-    public int getMaxCapacity() {
-        return maxCapacity;
+    public List<String> getHistory() {
+        return new ArrayList<>(history);
     }
 
-    public void setMaxCapacity(int maxCapacity) {
-        if (maxCapacity > 0) {
-            this.maxCapacity = maxCapacity;
-            while (this.data.size() > this.maxCapacity) {
-                this.data.pop();
-            }
+    public void setHistory(List<String> history) {
+        this.history = history == null
+                ? new ArrayList<>()
+                : new ArrayList<>(history);
+    }
+
+    public int input(String text) {
+        return pushText(text);
+    }
+
+    public int pushText(String text) {
+        if (text == null || text.isEmpty()) {
+            return 0;
         }
+
+        for (char c : text.toCharArray()) {
+            super.push(c);
+        }
+
+        history.add("Добавлена строка: " + text);
+        return text.length();
     }
 
-    public boolean push(char c) {
-        if (data.size() >= maxCapacity) {
-            System.out.println("Места больше нет!");
+    public boolean pushChar(Character c) {
+        if (c == null) {
             return false;
         }
-        data.push(c);
+
+        super.push(c);
+        history.add("Добавлен символ: " + c);
         return true;
     }
 
-    public void pushSequence(String array) {
-        if (array == null) return;
-        for (int i = 0; i < array.length(); i++) {
-            if (!push(array.charAt(i))) {
-                break;
-            }
-        }
-    }
-
-    public Character pop() {
-        if (data.empty()) {
+    public Character removeTop() {
+        if (this.empty()) {
+            System.out.println("Стек пуст!");
             return null;
         }
-        return data.pop();
+
+        Character c = super.pop();
+        history.add("Извлечён символ: " + c);
+        return c;
     }
 
-    public Character peek() {
-        if (data.empty()) {
+    public Character getTop() {
+        if (this.empty()) {
+            System.out.println("Стек пуст!");
             return null;
         }
-        return data.peek();
+
+        return super.peek();
     }
 
-    public boolean isEmpty() {
-        return data.empty();
+    public int searchChar(char c) {
+        return super.search(c);
     }
 
-    public int size() {
-        return data.size();
+    public void clearStack() {
+        super.clear();
+        history.add("Стек очищен");
     }
 
-    public int search(char c) {
-        return data.search(c);
+    public void clearHistory() {
+        history.clear();
     }
 
-    public void clear() {
-        data.clear();
-    }
-
-    @Override
-    public String toString() {
-        if (data.empty()) {
-            return "[Стек пуст]";
+    public void printStack() {
+        if (this.empty()) {
+            System.out.println("Стек пуст!");
+            return;
         }
-        return "Вершина стека - " + data.toString();
+
+        System.out.print("Стек: ");
+
+        for (Character c : this) {
+            System.out.print(c + " ");
+        }
+
+        System.out.println();
+    }
+
+    public void printReversed() {
+        if (this.empty()) {
+            System.out.println("Стек пуст!");
+            return;
+        }
+
+        Stack<Character> copy = getStack();
+
+        System.out.print("Стек в обратном порядке: ");
+
+        while (!copy.empty()) {
+            System.out.print(copy.pop() + " ");
+        }
+
+        System.out.println();
+    }
+
+    public void printHistory() {
+        if (history.isEmpty()) {
+            System.out.println("История пуста!");
+            return;
+        }
+
+        System.out.println("История операций:");
+
+        for (String operation : history) {
+            System.out.println(operation);
+        }
+    }
+
+    public void printTop() {
+        Character c = getTop();
+
+        if (c != null) {
+            System.out.println("Верхний элемент: " + c);
+        }
     }
 
     public void menu() {
-        boolean running = true;
+        Scanner scanner = new Scanner(System.in);
+        boolean exit = false;
 
-        while (running) {
-            System.out.println("\n\tМЕНЮ СТЕКА");
-            System.out.println("1. Ввести последовательность и вывести в обратном порядке");
-            System.out.println("2. Добавить один символ в стек");
-            System.out.println("3. Извлечь символ с вершины");
-            System.out.println("4. Посмотреть символ на вершине");
-            System.out.println("5. Найти глубину символа в стеке");
-            System.out.println("6. Показать состояние стека");
-            System.out.println("7. Изменить максимальную вместимость");
-            System.out.println("8. Протестировать конструкторы с параметрами и копирования");
-            System.out.println("9. Очистить стек");
+        while (!exit) {
+            System.out.println("\n===== МЕНЮ СТЕКА =====");
+            System.out.println("1. Добавить строку");
+            System.out.println("2. Добавить символ");
+            System.out.println("3. Извлечь верхний элемент");
+            System.out.println("4. Посмотреть верхний элемент");
+            System.out.println("5. Найти символ");
+            System.out.println("6. Вывести стек");
+            System.out.println("7. Вывести стек в обратном порядке");
+            System.out.println("8. Очистить стек");
+            System.out.println("9. Вывести историю");
+            System.out.println("10. Очистить историю");
+            System.out.println("11. Вывести количество элементов");
             System.out.println("0. Выход");
             System.out.print("Выберите действие: ");
 
-            String choice = input.nextLine().trim();
-            if ("0".equals(choice)) {
-                running = false;
-                System.out.println("Выход из меню.");
-            } else {
-                handleMenuAction(choice);
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.print("Введите строку: ");
+                    String text = scanner.nextLine();
+                    System.out.println("Добавлено символов: " + input(text));
+                    break;
+
+                case "2":
+                    System.out.print("Введите символ: ");
+                    String symbol = scanner.nextLine();
+
+                    if (symbol.length() == 1) {
+                        pushChar(symbol.charAt(0));
+                        System.out.println("Символ добавлен!");
+                    } else {
+                        System.out.println("Необходимо ввести ровно один символ!");
+                    }
+                    break;
+
+                case "3":
+                    removeTop();
+                    break;
+
+                case "4":
+                    printTop();
+                    break;
+
+                case "5":
+                    System.out.print("Введите символ для поиска: ");
+                    String search = scanner.nextLine();
+
+                    if (search.length() == 1) {
+                        int position = searchChar(search.charAt(0));
+
+                        if (position == -1) {
+                            System.out.println("Символ не найден!");
+                        } else {
+                            System.out.println("Расстояние от вершины стека: " + position);
+                        }
+                    } else {
+                        System.out.println("Введите ровно один символ!");
+                    }
+                    break;
+
+                case "6":
+                    printStack();
+                    break;
+
+                case "7":
+                    printReversed();
+                    break;
+
+                case "8":
+                    clearStack();
+                    System.out.println("Стек очищен!");
+                    break;
+
+                case "9":
+                    printHistory();
+                    break;
+
+                case "10":
+                    clearHistory();
+                    System.out.println("История очищена!");
+                    break;
+
+                case "11":
+                    System.out.println("Количество элементов: " + this.size());
+                    break;
+
+                case "0":
+                    exit = true;
+                    System.out.println("Завершение программы.");
+                    break;
+
+                default:
+                    System.out.println("Некорректный пункт меню!");
             }
-        }
-    }
-
-    private void handleMenuAction(String choice) {
-        switch (choice) {
-            case "1":
-                System.out.print("Введите последовательность символов: ");
-                String textInput = input.nextLine();
-                if (textInput.isEmpty()) {
-                    System.out.println("Ошибка: пустая строка.");
-                } else {
-                    clear();
-                    if (textInput.length() > getMaxCapacity()) {
-                        setMaxCapacity(textInput.length());
-                    }
-                    pushSequence(textInput);
-                    System.out.print("Обратный порядок: ");
-                    while (!isEmpty()) {
-                        System.out.print(pop());
-                    }
-                    System.out.println();
-                }
-                break;
-
-            case "2":
-                System.out.print("Введите символ для добавления: ");
-                String chStr = input.nextLine();
-                if (!chStr.isEmpty()) {
-                    char ch = chStr.charAt(0);
-                    if (push(ch)) {
-                        System.out.println("Символ '" + ch + "' добавлен.");
-                    } else {
-                        System.out.println("Стек переполнен (лимит: " + getMaxCapacity() + ").");
-                    }
-                } else {
-                    System.out.println("Символ не введен.");
-                }
-                break;
-
-            case "3":
-                Character popped = pop();
-                if (popped == null) {
-                    System.out.println("Стек пуст.");
-                } else {
-                    System.out.println("Извлечен символ: " + popped);
-                }
-                break;
-
-            case "4":
-                Character peeked = peek();
-                if (peeked == null) {
-                    System.out.println("Стек пуст.");
-                } else {
-                    System.out.println("На вершине стека: " + peeked);
-                }
-                break;
-
-            case "5":
-                System.out.print("Введите символ для поиска: ");
-                String searchStr = input.nextLine();
-                if (!searchStr.isEmpty()) {
-                    int pos = search(searchStr.charAt(0));
-                    if (pos != -1) {
-                        System.out.println("Символ найден на расстоянии " + pos + " от вершины.");
-                    } else {
-                        System.out.println("Символ не найден в стеке.");
-                    }
-                }
-                break;
-
-            case "6":
-                System.out.println("Содержимое: " + toString());
-                System.out.println("Размер: " + size() + " / " + getMaxCapacity());
-                break;
-
-            case "7":
-                System.out.print("Введите новый лимит размера (целое число > 0): ");
-                String capStr = input.nextLine().trim();
-                if (capStr.matches("^[1-9]\\d*$")) {
-                    setMaxCapacity(Integer.parseInt(capStr));
-                    System.out.println("Новый лимит установлен: " + getMaxCapacity());
-                } else {
-                    System.out.println("Некорректный ввод.");
-                }
-                break;
-
-            case "8":
-                System.out.print("Введите тестовую строку для нового стека: ");
-                String testStr = input.nextLine();
-                Third paramStack = new Third(testStr, 50);
-                Third copyStack = new Third(paramStack);
-                System.out.println("Стек (конструктор с параметрами): " + paramStack);
-                System.out.println("Стек (конструктор копирования):   " + copyStack);
-                break;
-
-            case "9":
-                clear();
-                System.out.println("Стек очищен.");
-                break;
-
-            default:
-                System.out.println("Неверный пункт меню.");
-                break;
         }
     }
 }
