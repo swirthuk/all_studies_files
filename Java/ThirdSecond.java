@@ -1,8 +1,11 @@
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.Stack;
 
 public class ThirdSecond extends Stack<Character> {
 
+    private static final Scanner scanner = new Scanner(System.in);
     private List<String> history;
 
     public ThirdSecond() {
@@ -42,7 +45,8 @@ public class ThirdSecond extends Stack<Character> {
     }
 
     public void printReversed() {
-        Stack<Character> copy = new Stack<>(this);
+        Stack<Character> copy = new Stack<>();
+        copy.addAll(this);
 
         System.out.print("Обратная последовательность: ");
 
@@ -60,7 +64,6 @@ public class ThirdSecond extends Stack<Character> {
     }
 
     public void menu() {
-        Scanner scanner = new Scanner(System.in);
         boolean exit = false;
 
         while (!exit) {
