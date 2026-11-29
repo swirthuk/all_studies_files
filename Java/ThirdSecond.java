@@ -44,18 +44,27 @@ public class ThirdSecond extends Stack<Character> {
         history.add("Добавлена строка: " + text);
     }
 
-    public void printReversed() {
-        Stack<Character> copy = new Stack<>();
-        copy.addAll(this);
+public Stack<Character> reverseStack(Stack<Character> stack) {
+    Stack<Character> reversed = new Stack<>();
 
-        System.out.print("Обратная последовательность: ");
-
-        while (!copy.empty()) {
-            System.out.print(copy.pop() + " ");
-        }
-
-        System.out.println();
+    for (Character c : stack) {
+        reversed.push(c);
     }
+
+    return reversed;
+}
+
+public void printReversed() {
+    Stack<Character> reversed = reverseStack(this);
+
+    System.out.print("Обратная последовательность: ");
+
+    while (!reversed.empty()) {
+        System.out.print(reversed.pop() + " ");
+    }
+
+    System.out.println();
+}
 
     public void printHistory() {
         for (String operation : history) {

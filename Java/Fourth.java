@@ -128,8 +128,7 @@ public class Fourth {
         );
         gr.setColor(Color.RED);
         gr.fill(point);
-
-        gr.dispose();
+        gr.dispose(); // освобождаем графический контекст
     }
 
     public void toggleSimulation() {
@@ -211,7 +210,7 @@ public class Fourth {
         boolean exit = false;
 
         while (!exit) {
-            System.out.println("\n--- МЕНЮ КЛАССА FOURTH ---");
+            System.out.println("\n\tМЕНЮ");
             System.out.println("1. Задать длину отрезка (q) и частоту (w)");
             System.out.println("2. Показать текущие параметры и координату точки");
             System.out.println("3. Открыть графическое окно симуляции");
