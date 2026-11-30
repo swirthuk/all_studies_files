@@ -5,10 +5,10 @@ import java.util.Scanner;
 import javax.swing.*;
 
 public class Fourth {
-    private double q; // Длина отрезка
-    private double w; // Циклическая частота
-    private double t; // Текущее время
-    private boolean isRunning; // Флаг состояния процесса
+    private double q;
+    private double w;
+    private double t;
+    private boolean isRunning;
 
     private JFrame frame;
     private JPanel renderPanel;
@@ -79,20 +79,31 @@ public class Fourth {
     }
 
     public double calculateDistance() {
-        return (this.q * (1.0 + Math.cos(this.w * this.t))) / 2.0;
+        return (q * (1.0 + Math.cos(w * t))) / 2.0;
     }
 
     public void applyParametersFromUI() {
         if (qField != null && wField != null) {
-            try {
-                double parsedQ = Double.parseDouble(qField.getText().trim());
-                double parsedW = Double.parseDouble(wField.getText().trim());
+            String qText = qField.getText().trim();
+            String wText = wField.getText().trim();
+
+            if (qText.matches("\\d+(\\.\\d+)?") &&
+                    wText.matches("-?\\d+(\\.\\d+)?")) {
+
+                double parsedQ = Double.parseDouble(qText);
+                double parsedW = Double.parseDouble(wText);
+
                 if (parsedQ > 0) {
                     this.q = parsedQ;
+                    this.w = parsedW;
+                } else {
+                    JOptionPane.showMessageDialog(frame,
+                            "Длина отрезка q должна быть больше 0.");
                 }
-                this.w = parsedW;
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(frame, "Введите корректные числовые значения для q и w.");
+
+            } else {
+                JOptionPane.showMessageDialog(frame,
+                        "Введите корректные числовые значения для q и w.");
             }
         }
     }
@@ -103,78 +114,114 @@ public class Fourth {
         }
 
         Graphics2D gr = (Graphics2D) renderPanel.getGraphics();
+
         if (gr == null) {
             return;
         }
 
         renderPanel.update(gr);
-        gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        int startX = (int) ((renderPanel.getWidth() - this.q) / 2.0);
-        int centerY = renderPanel.getHeight() / 2;
+        gr.setRenderingHint(
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON
+        );
+
+        int panelWidth = renderPanel.getWidth();
+        int panelHeight = renderPanel.getHeight();
+
+        double segmentWidth = panelWidth * 0.7;
+        int startX = (int) ((panelWidth - segmentWidth) / 2);
+        int centerY = panelHeight / 2;
 
         gr.setColor(Color.BLACK);
         gr.setStroke(new BasicStroke(2.0f));
-        Line2D.Double segment = new Line2D.Double(startX, centerY, startX + this.q, centerY);
+
+        Line2D.Double segment = new Line2D.Double(
+                startX,
+                centerY,
+                startX + segmentWidth,
+                centerY
+        );
+
         gr.draw(segment);
 
         double currentOffset = calculateDistance();
+        double scaledOffset = (currentOffset / q) * segmentWidth;
+
         double radius = 7.0;
+
         Ellipse2D.Double point = new Ellipse2D.Double(
-                startX + currentOffset - radius,
+                startX + scaledOffset - radius,
                 centerY - radius,
                 radius * 2.0,
                 radius * 2.0
         );
+
         gr.setColor(Color.RED);
         gr.fill(point);
-        gr.dispose(); // освобождаем графический контекст
+
+        gr.dispose();
     }
 
     public void toggleSimulation() {
         if (timer == null) {
             return;
         }
-        if (this.isRunning) {
+
+        if (isRunning) {
             timer.stop();
-            this.isRunning = false;
-            if (toggleButton != null) {
-                toggleButton.setText("Пуск");
-            }
+            isRunning = false;
+            toggleButton.setText("Пуск");
         } else {
             applyParametersFromUI();
+
             timer.start();
-            this.isRunning = true;
-            if (toggleButton != null) {
-                toggleButton.setText("Стоп");
-            }
+            isRunning = true;
+            toggleButton.setText("Стоп");
         }
     }
 
     public void initGUI() {
+        if (frame != null && frame.isDisplayable()) {
+            frame.setVisible(true);
+            frame.toFront();
+            return;
+        }
+
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
                 frame = new JFrame("Гармонические колебания точки");
                 frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                 frame.setLayout(new BorderLayout());
+                frame.setMinimumSize(new Dimension(700, 400));
 
-                JPanel controlPanel = new JPanel(new FlowLayout());
+                JPanel controlPanel = new JPanel(
+                        new FlowLayout(FlowLayout.CENTER, 10, 8)
+                );
+
+                controlPanel.setPreferredSize(new Dimension(700, 45));
+                controlPanel.setMinimumSize(new Dimension(700, 45));
+
                 controlPanel.add(new JLabel("Длина (q):"));
+
                 qField = new JTextField(String.valueOf(q), 6);
                 controlPanel.add(qField);
 
                 controlPanel.add(new JLabel("Частота (w):"));
+
                 wField = new JTextField(String.valueOf(w), 6);
                 controlPanel.add(wField);
 
                 toggleButton = new JButton("Пуск");
+
                 toggleButton.addActionListener(new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         toggleSimulation();
                     }
                 });
+
                 controlPanel.add(toggleButton);
 
                 renderPanel = new JPanel();
@@ -183,6 +230,7 @@ public class Fourth {
 
                 frame.add(controlPanel, BorderLayout.NORTH);
                 frame.add(renderPanel, BorderLayout.CENTER);
+
                 frame.pack();
                 frame.setLocationRelativeTo(null);
                 frame.setVisible(true);
@@ -201,7 +249,7 @@ public class Fourth {
     public void printStatus() {
         System.out.printf(
                 "Параметры: q = %.2f, w = %.2f, t = %.2f c | X(t) = %.2f | Запущено: %b%n",
-                this.q, this.w, this.t, calculateDistance(), this.isRunning
+                q, w, t, calculateDistance(), isRunning
         );
     }
 
@@ -210,7 +258,7 @@ public class Fourth {
         boolean exit = false;
 
         while (!exit) {
-            System.out.println("\n\tМЕНЮ");
+            System.out.println("\n--- МЕНЮ КЛАССА FOURTH ---");
             System.out.println("1. Задать длину отрезка (q) и частоту (w)");
             System.out.println("2. Показать текущие параметры и координату точки");
             System.out.println("3. Открыть графическое окно симуляции");
@@ -226,21 +274,37 @@ public class Fourth {
             }
 
             int choice = scanner.nextInt();
+
             switch (choice) {
                 case 1:
                     System.out.print("Введите длину отрезка q (> 0): ");
-                    setQ(scanner.nextDouble());
+                    if (scanner.hasNextDouble()) {
+                        setQ(scanner.nextDouble());
+                    } else {
+                        System.out.println("Некорректное значение q.");
+                        scanner.next();
+                        break;
+                    }
+
                     System.out.print("Введите частоту w: ");
-                    setW(scanner.nextDouble());
-                    System.out.println("Параметры обновлены.");
+                    if (scanner.hasNextDouble()) {
+                        setW(scanner.nextDouble());
+                        System.out.println("Параметры обновлены.");
+                    } else {
+                        System.out.println("Некорректное значение w.");
+                        scanner.next();
+                    }
                     break;
+
                 case 2:
                     printStatus();
                     break;
+
                 case 3:
                     initGUI();
                     System.out.println("Окно инициализировано.");
                     break;
+
                 case 4:
                     if (frame == null || !frame.isDisplayable()) {
                         System.out.println("Сначала откройте графическое окно (пункт 3).");
@@ -249,21 +313,26 @@ public class Fourth {
                         System.out.println("Состояние процесса изменено.");
                     }
                     break;
+
                 case 5:
                     setT(0.0);
                     drawScene();
                     System.out.println("Время сброшено в 0.");
                     break;
+
                 case 0:
                     if (timer != null) {
                         timer.stop();
                     }
+
                     if (frame != null) {
                         frame.dispose();
                     }
+
                     exit = true;
                     System.out.println("Завершение работы.");
                     break;
+
                 default:
                     System.out.println("Неверный пункт меню.");
                     break;
