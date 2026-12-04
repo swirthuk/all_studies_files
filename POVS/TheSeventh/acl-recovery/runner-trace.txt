@@ -1,0 +1,7 @@
+﻿start
+23:07:44.002 type loaded
+23:07:44.524 hwnd=212608
+23:07:44.707 snapshot 1
+23:07:46.572 snapshots done
+23:07:48.286 scroll done
+23:07:49.099 report written

@@ -1,0 +1,24 @@
+﻿caption button1=[РљРЅРѕРїРєР° 1] radio1=[Р Р°РґРёРѕ 1] button1300=[РљРЅРѕРїРєР° 1300] radio1300=[Р Р°РґРёРѕ 1300]
+caption bytes as seen by user32 (raw='РљРЅРѕРїРєР° 1')
+UNICODE 2nd char code = 1113
+initial [radio1 BM_GETCHECK=0]
+initial: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after radio id=5 [radio1 BM_GETCHECK=0]
+after radio id=5: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking button id=4 [radio1 BM_GETCHECK=0]
+after clicking button id=4: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking button id=2000 [radio1 BM_GETCHECK=0]
+after clicking button id=2000: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking radio id=2001 [radio1 BM_GETCHECK=0]
+after clicking radio id=2001: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking last button id=2598 [radio1 BM_GETCHECK=0]
+after clicking last button id=2598: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking last radio id=2599 [radio1 BM_GETCHECK=0]
+after clicking last radio id=2599: buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+after clicking button id=0 (already pressed) [radio1 BM_GETCHECK=0]
+after clicking button id=0 (already pressed): buttons with BM_GETCHECK=1 (assigned-pressed) = []; radios checked=[]
+scroll initial min=0 max=31950 page=0 pos=0
+scroll after LINEUP+7xPAGEDOWN pos=0
+scroll after 1xPAGEUP pos=0
+scroll after BOTTOM pos=0 max=31950
+closed exited=True code=0

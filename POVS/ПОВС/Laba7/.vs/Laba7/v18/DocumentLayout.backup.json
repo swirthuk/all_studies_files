@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A5 9$  \u0022     ",
+      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A5 9$  \u0022     "
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +18,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Laba7.rc - IDR_MENU1 - Menu",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc",
+              "RelativeDocumentMoniker": "Laba7\\Laba7.rc",
+              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDR_MENU1 - Menu",
+              "RelativeToolTip": "Laba7\\Laba7.rc - IDR_MENU1 - Menu",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-01T14:44:18.212Z",
+              "EditorCaption": " - IDR_MENU1 - Menu"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -24,7 +40,7 @@
               "RelativeDocumentMoniker": "Laba7\\Laba7.cpp",
               "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp",
               "RelativeToolTip": "Laba7\\Laba7.cpp",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAE0AAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAE0AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T14:42:44.568Z",
               "EditorCaption": ""

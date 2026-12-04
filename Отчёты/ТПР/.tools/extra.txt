@@ -1,0 +1,23 @@
+[72] TABLE rows=6
+[133] IMAGE count=1 sizes=[('5940425', '1457960')]
+[141] IMAGE count=1 sizes=[('3743325', '7896225')]
+[145] IMAGE count=1 sizes=[('5940425', '3988435')]
+[152] IMAGE count=1 sizes=[('5940425', '2752090')]
+[166] IMAGE count=1 sizes=[('5562600', '5495925')]
+[170] IMAGE count=1 sizes=[('4562475', '4705350')]
+[178] IMAGE count=1 sizes=[('5940425', '1727835')]
+[196] IMAGE count=1 sizes=[('3867150', '6124575')]
+[200] IMAGE count=1 sizes=[('4895850', '5324475')]
+[208] IMAGE count=1 sizes=[('5940425', '1832610')]
+[217] IMAGE count=1 sizes=[('5940425', '4923790')]
+[219] IMAGE count=1 sizes=[('5449981', '8610600')]
+---- headers/footers ----
+header linked= False PAGE_field= False text= ''
+footer linked= False PAGE_field= True text= '2'
+first_page_footer linked= False PAGE_field= False text= ''
+---- core styles ----
+Normal font= None 14.0 bold= None ls= 1.5 indent= 450215 before= None after= None align= JUSTIFY (3)
+Heading 1 font= None None bold= True ls= None indent= None before= 177800 after= 177800 align= CENTER (1)
+Heading 2 font= None None bold= True ls= None indent= None before= 152400 after= 152400 align= CENTER (1)
+Heading 3 font= None None bold= True ls= None indent= 0 before= 152400 after= 152400 align= CENTER (1)
+Название таблицы font= None None bold= None ls= None indent= 0 before= 38100 after= None align= None

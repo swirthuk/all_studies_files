@@ -1,0 +1,32 @@
+﻿
+========================================
+       ������� ������� ����� �����������
+========================================
+1. ��������-�����
+2. ������������ ������
+3. ������ � �����������
+4. ������ �����������
+0. �����
+�������� ��� ������: 
+��������-�����
+1. ������������
+2. �����������
+�������� ��� ������: ���������� ����������: ���������� �����������: ������� ������������ ������� �������:
+x1: x2: x3: ������� �����������:
+����������� 1:
+����������� x1: ������� ����� (���������� ����� ����� �����): ����������� x2: ����������� x3: ���� (<= ��� >=): ��������� ����: ����������� 2:
+java.exe : Exception in thread "main" java.util.NoSuchElementException
+строка:4 знак:34
++ ... ontent -LiteralPath $in | & java -cp $work SimplexMethod *>&1 | Out-F ...
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Exception in th...lementException:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+	at java.base/java.util.Scanner.throwFor(Scanner.java:975)
+	at java.base/java.util.Scanner.next(Scanner.java:1516)
+	at SimplexMethod.readSign(SimplexMethod.java:80)
+	at SimplexMethod.inputData(SimplexMethod.java:135)
+	at SimplexMethod.solve(SimplexMethod.java:274)
+	at SimplexMethod.showMenu(SimplexMethod.java:46)
+	at SimplexMethod.main(SimplexMethod.java:29)
+����������� x1: ����������� x2: ����������� x3: ������� ����� (���������� ����� ����� �����): ���� (<= ��� >=): ��������� ������ <= � >=. ��������� ����: 

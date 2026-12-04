@@ -1,0 +1,8 @@
+Set-Content : Процесс не может получить доступ к файлу "D:\All_studies_files\POVS\TheSeventh\acl-recovery\build-console
+.txt", так как этот файл используется другим процессом.
+D:\All_studies_files\POVS\TheSeventh\acl-recovery\build-probe.ps1:17 знак:21
++ ... n "`r`n") | Set-Content -Path (Join-Path $root 'build-console.txt') - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Set-Content], IOException
+    + FullyQualifiedErrorId : System.IO.IOException,Microsoft.PowerShell.Commands.SetContentCommand
+ 

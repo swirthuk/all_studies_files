@@ -1,0 +1,3 @@
+=== real project sources, project flags, /W4 /WX === 
+Laba7.cpp
+BUILD_OK

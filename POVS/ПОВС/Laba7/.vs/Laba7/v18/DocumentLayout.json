@@ -3,32 +3,12 @@
   "WorkspaceRootPath": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       % \u0087 9$  \u0022     ",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       % \u0087 9$  \u0022     "
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u008D 9$  \u0022     ",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u008D 9$  \u0022     "
+      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A5 9$  \u0022     ",
       "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A5 9$  \u0022     "
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\small.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\small.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       ) \u008D 9$  \u0022     ",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       ) \u008D 9$  \u0022     "
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,89 +18,28 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Laba7.rc - IDC_LABA7 - Menu",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc",
-              "RelativeDocumentMoniker": "Laba7\\Laba7.rc",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDC_LABA7 - Menu*",
-              "RelativeToolTip": "Laba7\\Laba7.rc - IDC_LABA7 - Menu*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-01T14:44:18.825Z",
-              "EditorCaption": " - IDC_LABA7 - Menu"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "Laba7.rc - IDR_MENU1 - Menu",
               "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc",
               "RelativeDocumentMoniker": "Laba7\\Laba7.rc",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDR_MENU1 - Menu*",
-              "RelativeToolTip": "Laba7\\Laba7.rc - IDR_MENU1 - Menu*",
+              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDR_MENU1 - Menu",
+              "RelativeToolTip": "Laba7\\Laba7.rc - IDR_MENU1 - Menu",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-01T14:44:18.212Z",
-              "EditorCaption": " - IDR_MENU1 - Menu"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "small.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\small.ico",
-              "RelativeDocumentMoniker": "Laba7\\small.ico",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\small.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "RelativeToolTip": "Laba7\\small.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
-              "WhenOpened": "2026-12-01T14:44:14.982Z",
-              "EditorCaption": " - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Laba7.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.ico",
-              "RelativeDocumentMoniker": "Laba7\\Laba7.ico",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "RelativeToolTip": "Laba7\\Laba7.ico - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
-              "WhenOpened": "2026-12-01T14:44:09.509Z",
-              "EditorCaption": " - Icon [256x256, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, PNG]"
+              "WhenOpened": "2026-12-01T14:44:18.212Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Laba7.rc - IDD_ABOUTBOX - Dialog",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc",
-              "RelativeDocumentMoniker": "Laba7\\Laba7.rc",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDD_ABOUTBOX - Dialog*",
-              "RelativeToolTip": "Laba7\\Laba7.rc - IDD_ABOUTBOX - Dialog*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-01T14:44:03.102Z",
-              "EditorCaption": " - IDD_ABOUTBOX - Dialog"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Laba7.rc - IDC_LABA7 - Accelerator",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc",
-              "RelativeDocumentMoniker": "Laba7\\Laba7.rc",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDC_LABA7 - Accelerator*",
-              "RelativeToolTip": "Laba7\\Laba7.rc - IDC_LABA7 - Accelerator*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-01T14:43:59.218Z",
-              "EditorCaption": " - IDC_LABA7 - Accelerator"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "Laba7.cpp",
               "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp",
               "RelativeDocumentMoniker": "Laba7\\Laba7.cpp",
               "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp",
               "RelativeToolTip": "Laba7\\Laba7.cpp",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAE0AAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAqwO4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T14:42:44.568Z",
               "EditorCaption": ""

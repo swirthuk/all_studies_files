@@ -1,0 +1,9 @@
+start 04.12.2026 22:53:08,36 
+Start-Process : Не удается выполнить команду из-за следующей ошибки: Не удается найти указанный файл.
+D:\All_studies_files\POVS\TheSeventh\acl-recovery\test-runner.ps1:20 знак:6
++ $p = Start-Process -FilePath $exe -PassThru
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Start-Process], InvalidOperationException
+    + FullyQualifiedErrorId : InvalidOperationException,Microsoft.PowerShell.Commands.StartProcessCommand
+ 
+exit=1 

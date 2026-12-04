@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\All_studies_files\\POVS\\TheSeventh\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Laba7.cpp",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Laba7.cpp",
+              "RelativeDocumentMoniker": "Laba7\\Laba7.cpp",
+              "ToolTip": "D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Laba7.cpp",
+              "RelativeToolTip": "Laba7\\Laba7.cpp",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAqwJcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-01T14:42:44.568Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

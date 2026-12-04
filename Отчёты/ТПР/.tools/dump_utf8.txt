@@ -1,0 +1,463 @@
+=== SECTION ===
+page 7560310 10692130 margins 1080135 539750 720090 720090
+=== BODY ===
+[0] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='Министерство науки и высшего образования Российской Федерации'
+      runs=[('Министерство науки и высшего образования Российской Федерации', None, None, None, None)]
+[1] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='Федеральное государственное бюджетное образовательное учреждение'
+      runs=[('Федеральное государственное бюджетное образовательное учреждение', None, None, None, None)]
+[2] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='высшего образования'
+      runs=[('высшего образования', None, None, None, None)]
+[3] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='ТОМСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ СИСТЕМ'
+      runs=[('ТОМСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ СИСТЕМ', None, None, None, None)]
+[4] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='УПРАВЛЕНИЯ И РАДИОЭЛЕКТРОНИКИ (ТУСУР)'
+      runs=[('УПРАВЛЕНИЯ И РАДИОЭЛЕКТРОНИКИ (ТУСУР)', None, None, None, None)]
+[5] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='Кафедра экономической математики, информатики и статистики (ЭМИС)'
+      runs=[('Кафедра экономической математики, информатики и статистики (ЭМИС)', None, None, None, None)]
+[6] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[7] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[8] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[9] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[10] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[11] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='ЛИНЕЙНОЕ ПРОГРАММИРОВАНИЕ (СИМПЛЕКС-МЕТОД)'
+      runs=[('ЛИНЕЙНОЕ ПРОГРАММИРОВАНИЕ (СИМПЛЕКС-МЕТОД)', None, None, None, None)]
+[12] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text=''
+      runs=[]
+[13] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='Отчет по индивидуальному заданию'
+      runs=[('Отчет по ', None, None, None, None), ('индивидуальному заданию', None, None, None, None)]
+[14] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='по дисциплине «Теория принятия решений»\n'
+      runs=[('по дисциплине «', None, None, None, None), ('Теория принятия решений', None, None, None, None), ('»', None, None, None, None), ('\n', None, None, None, None)]
+[15] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[16] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[17] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='Студент гр. 594-2'
+      runs=[('Студент гр. ', None, None, None, None), ('5', None, None, None, None), ('94-2', None, None, None, None)]
+[18] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='__________ А. А. Танцерев'
+      runs=[('__________', None, None, None, None), (' ', None, None, None, None), ('А. А. Танцерев', None, None, None, None)]
+[19] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='«___» __________ 2026 г.'
+      runs=[('«___» __________ 202', None, None, None, None), ('6', None, None, None, None), (' г.', None, None, None, None)]
+[20] P style='Normal' align=None indent=3600450 ls=None before=None after=None text=''
+      runs=[]
+[21] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='Руководитель'
+      runs=[('Руководитель', None, None, None, None)]
+[22] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='Доцент каф. ЭМИС, к.т.н.'
+      runs=[('Доцент каф. ', None, None, None, None), ('ЭМИС', None, None, None, None), (', к.т.н', None, None, None, None), ('.', None, None, None, None)]
+[23] P style='Normal' align=None indent=2880360 ls=1.0 before=None after=None text='_______\t__________ Ю.В. Шабля'
+      runs=[('_______', None, None, None, None), ('\t__________', None, None, None, None), (' ', None, None, None, None), ('Ю', None, None, None, None)]
+[24] P style='Normal' align=None indent=2880360 ls=1.0 before=None after=None text='   оценка'
+      runs=[('   ', None, None, None, None), ('оценка', None, 10.0, None, None)]
+[25] P style='Normal' align=None indent=3600450 ls=None before=None after=None text='«___» __________ 2026 г.'
+      runs=[('«___» __________ 202', None, None, None, None), ('6', None, None, None, None), (' г.', None, None, None, None)]
+[26] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[27] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[28] P style='Normal' align=CENTER (1) indent=None ls=None before=None after=None text=''
+      runs=[]
+[29] P style='Normal' align=CENTER (1) indent=0 ls=None before=None after=None text='Томск 2026'
+      runs=[('Томск 202', None, None, None, None), ('6', None, None, None, None), ('', None, None, None, None)]
+[30] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[31] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='Введение'
+      runs=[('Введение', None, None, None, None)]
+[32] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[33] P style='Normal' align=None indent=None ls=None before=None after=None text='Целью работы является закрепление полученных теоретических знаний в области линейного программирования на примере программной реализации симплекс-метода и его применения к типовым задачам.'
+      runs=[('Целью работы является закрепление ', None, None, None, None), ('полученных теоретических знаний ', None, None, None, None), ('в области ', None, None, None, None), ('линейного программирования ', None, None, None, None)]
+[34] P style='Normal' align=None indent=None ls=None before=None after=None text='Задание:'
+      runs=[('Задание:', None, None, None, None)]
+[35] P style='Normal' align=None indent=None ls=None before=None after=None text='1.\tВыбрать язык программирования для выполнения задания;'
+      runs=[('1.', None, None, None, None), ('\t', None, None, None, None), ('Выбр', None, None, None, None), ('ать', None, None, None, None)]
+[36] P style='Normal' align=None indent=None ls=None before=None after=None text='2.\tНаписать программу, реализующую работу алгоритма симплекс-метода;'
+      runs=[('2', None, None, None, None), ('.', None, None, None, None), ('\t', None, None, None, None), ('Напи', None, None, None, None)]
+[37] P style='Normal' align=None indent=None ls=None before=None after=None text='3.\tСгенерировать условия следующих четырёх задач: задача о ресурсах, транспортная задача, задача о назначениях, задача коммивояжёра;'
+      runs=[('3', None, None, None, None), ('.', None, None, None, None), ('\tСгенерировать ', None, None, None, None), ('условия следующих четырёх задач: задача о ресурсах, транспортная задача, задача о назначениях, задача коммивояжёра', None, None, None, None)]
+[38] P style='Normal' align=None indent=None ls=None before=None after=None text='4.\tРешить сгенерированные задачи с помощью созданной программы;'
+      runs=[('4', None, None, None, None), ('.', None, None, None, None), ('\t', None, None, None, None), ('Решит', None, None, None, None)]
+[39] P style='Normal' align=None indent=None ls=None before=None after=None text='5.\tСравнить с ответами, полученными при решении вручную.'
+      runs=[('5', None, None, None, None), ('.', None, None, None, None), ('\tСравнить', None, None, None, None), (' с ответами, полученными при решении вручную', None, None, None, None)]
+[40] P style='Normal' align=None indent=None ls=None before=None after=None text='Для выполнения индивидуального задания выбран язык программирования Java, так как в современных реалиях пребывания на третьем курсе, где одна из дисциплин, так сильно запавшая в душу каждому студенту 590-ых групп страдания, «Корпоративные информационные системы», где преподобный Андрей Анатольевич Матолыгин обучает уму-разуму и программированию на языке Java.'
+      runs=[('Для выполнения индивидуального задания выбран язык программирования ', None, None, None, None), ('Java', None, None, None, None), (', так как ', None, None, None, None), ('в современных реалиях пребывания на третьем курсе, где одна из дисциплин, так сильно запавшая в душу каждому студенту 590-ых групп страдания', None, None, None, None)]
+[41] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[42] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='1 АЛГОРИТМ СИМПЛЕКС-МЕТОДА'
+      runs=[('1 АЛГОРИТМ', None, None, None, None), (' ', None, None, None, None), ('СИМПЛЕКС-МЕТОДА', None, None, None, None)]
+[43] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[44] P style='Normal' align=None indent=None ls=None before=None after=None text='Линейное программирование – это раздел математического программирования, посвящённый нахождению максимального или минимального значения линейной целевой функции при наличии линейных ограничений. Благодаря своей простоте и компьютерной эффективности алгоритмы линейного программирования нашли своё применение как самостоятельно, так и в составе более сложных типов моделей и задач.'
+      runs=[('Линейное программ', None, None, None, None), ('ирование – это раздел математического программирования', None, None, None, None), (', посвящённый нахождению максимального или минимального значения линейной целевой функции при наличии линейных ограничений.', None, None, None, None), (' ', None, None, None, None)]
+[45] P style='Normal' align=None indent=None ls=None before=None after=None text='Задача линейного программирования в общей форме представляет собой следующий набор математических выражений:'
+      runs=[('Задача', None, None, None, None), (' линейного программиро', None, None, None, None), ('вания в общей форме представляет собой следующий набор математических выражений:', None, None, None, None)]
+[46] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0линейная целевая функция:'
+      runs=[('-\xa0л', None, None, None, None), ('инейная целевая функция:', None, None, None, None)]
+[47] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[48] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0система линейных ограничений в виде равенств и неравенств:'
+      runs=[('-\xa0с', None, None, None, None), ('истема линейных ограничений в виде равенств и неравенств:', None, None, None, None)]
+[49] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[50] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0ограничение на неотрицательность переменных:'
+      runs=[('-\xa0о', None, None, None, None), ('граничение на неотрицательность переменных:', None, None, None, None)]
+[51] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[52] P style='Normal' align=None indent=None ls=None before=None after=None text='Симплекс-метод – это универсальный метод решения задачи линейного программирования, применяемый для решения задач любой размерности. Сущность симплекс-метода – целенаправленный перебор вершин выпуклого многогранника в многомерном пространстве, то есть построение базисных решений до ситуации, когда выполняются необходимые условия локальной оптимальности.'
+      runs=[('Симплекс-метод – это универсальный метод решения задачи линейного программирования, применяемый для решения задач любой размерности.', None, None, None, None), (' ', None, None, None, None), ('Сущность симплекс-метода – целенаправленный перебор вершин выпуклого многогранника в многомерном пространстве, то есть построение базисных решений до ситуации, когда выполняются необходимые условия локальной оптимальности.', None, None, None, None)]
+[53] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[54] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[55] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[56] P style='Normal' align=None indent=None ls=None before=None after=None text='Алгоритм симплекс-метода:'
+      runs=[('Алгоритм симплекс-метода', None, None, None, None), (':', None, None, None, None)]
+[57] P style='Normal' align=None indent=None ls=None before=None after=None text='1.\xa0Составить математическую модель задачи.'
+      runs=[('1.', None, None, None, None), ('\xa0Составить математическую модель задачи.', None, None, None, None)]
+[58] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно:'
+      runs=[('Для этого нужно:', None, None, None, None)]
+[59] P style='Normal' align=None indent=None ls=None before=None after=None text='1.1.\xa0Составить целевую функцию вида:'
+      runs=[('1.1.', None, None, None, None), ('\xa0Составить целевую функцию', None, None, None, None), (' вида:', None, None, None, None)]
+[60] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[61] P style='Normal' align=None indent=None ls=None before=None after=None text='1.2.\xa0Составить систему ограничений вида:'
+      runs=[('1.2.', None, None, None, None), ('\xa0Составить систему ', None, None, None, None), ('ограничений вида:', None, None, None, None)]
+[62] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[63] P style='Normal' align=None indent=None ls=None before=None after=None text='2.\xa0Привести математическую модель задачи к канонической форме.'
+      runs=[('2.', None, None, None, None), ('\xa0Привести математическую модель задачи к канонической форме.', None, None, None, None)]
+[64] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно добавить в неравенства ограничений новые вспомогательные переменные и изменить знак неравенства  на знак равенства :'
+      runs=[('Для этого нужно добавить в неравенства ограничений новые вспомогательные переменные и изменить знак не', None, None, None, None), ('равенства ', None, None, None, None), (' на знак равенства ', None, None, None, None), (':', None, None, None, None)]
+[65] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[66] P style='Normal' align=None indent=None ls=None before=None after=None text='3.\xa0Составить симплекс-таблицу.'
+      runs=[('3.', None, None, None, None), ('\xa0Составить симплекс-таблицу.', None, None, None, None)]
+[67] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно:'
+      runs=[('Для этого нужно:', None, None, None, None)]
+[68] P style='Normal' align=None indent=None ls=None before=None after=None text='3.1. Привести математическую задачу к следующему виду:'
+      runs=[('3', None, None, None, None), ('.1.', None, None, None, None), (' Привести математическую задачу к следующему виду:', None, None, None, None)]
+[69] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[70] P style='Normal' align=None indent=None ls=None before=None after=None text='3.2. Заполнить симплекс-таблицу значениями коэффициентов:'
+      runs=[('3.2.', None, None, None, None), (' Заполнить симплекс-таблицу значениями коэффициентов:', None, None, None, None)]
+[71] TABLE rows=6 cols=9 style=Normal Table
+       ['Базис', '', '…', '', '', '', '…', '', '']
+       ['', '', '…', '', '', '', '…', '', '']
+       ['', '', '…', '', '', '', '…', '', '']
+[72] P style='Normal' align=None indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[73] P style='Normal' align=None indent=None ls=None before=None after=None text='4.\xa0Проверить допустимость решения. Если решение является недопустимым, то сменить базис, переход на шаг 4.'
+      runs=[('4.', None, None, None, None), ('\xa0Проверить допустимость решения. Если решение является недопустимым, то сменить базис, переход на шаг 4.', None, None, None, None)]
+[74] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно проверить столбец  на наличие отрицательных значений (строка  не учитывается), если отрицательных значений нет, то решение является допустимым, иначе сменить базис:'
+      runs=[('Для этого нужно проверить столбец ', None, None, None, None), (' на наличие отрицательных значений (строка ', None, None, None, None), (' не учитывается), если отрицательных значений нет, то решение является допустимым, иначе сменить базис:', None, None, None, None)]
+[75] P style='Normal' align=None indent=None ls=None before=None after=None text='4.1.\xa0Определить переменную , которую нужно вывести из базиса.'
+      runs=[('4.1.', None, None, None, None), ('\xa0Определить переменную ', None, None, None, None), (', которую нужно вывести из базиса.', None, None, None, None)]
+[76] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно в столбце  найти минимальное значение, обозначение строки с найденным значением соответствует переменной  , которую нужно вывести из базиса;'
+      runs=[('Для этого нужно в столбце ', None, None, None, None), (' найти минимальное значение, обозначение строки с найденным значением соответствует переменной ', None, None, None, None), (' , ', None, None, None, None), ('которую нужно вывести из базиса;', None, None, None, None)]
+[77] P style='Normal' align=None indent=None ls=None before=None after=None text='4.2.\xa0Определить переменную  , которую нужно ввести в базис.'
+      runs=[('4.2.', None, None, None, None), ('\xa0Определить переменную ', None, None, None, None), (' , которую нужно ввести в базис.', None, None, None, None)]
+[78] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно в строке  среди элементов  найти минимальное значение, обозначение столбца с найденным значением соответствует переменной  , которую нужно ввести в базис. Если , то задача не имеет решения;'
+      runs=[('Для этого нужно в строке ', None, None, None, None), (' среди элементов ', None, None, None, None), (' найти минимальное значение, обозначение столбца с найденным значением ', None, None, None, None), ('соответствует переменной ', None, None, None, None)]
+[79] P style='Normal' align=None indent=None ls=None before=None after=None text='4.3.\xa0Преобразовать симплекс-таблицу (ввести в базис переменную  вместо переменной ).'
+      runs=[('4.3.', None, None, None, None), ('\xa0Преобразовать симплекс-таблицу (ввести в базис переменную ', None, None, None, None), (' вместо переменной ', None, None, None, None), (').', None, None, None, None)]
+[80] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно выполнить следующие преобразования:'
+      runs=[('Для этого нужно выполнить следующие преобразования:', None, None, None, None)]
+[81] P style='Normal' align=None indent=None ls=None before=None after=None text='4.3.1.\xa0В столбце  в строке  требуется, чтобы , для этого нужно поделить все элементы строки на :'
+      runs=[('4.3.1.', None, None, None, None), ('\xa0В столбце ', None, None, None, None), (' в строке ', None, None, None, None), (' требуется, чтобы ', None, None, None, None)]
+[82] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[83] P style='Normal' align=None indent=None ls=None before=None after=None text='4.3.2.\xa0В столбце  во всех строках кроме строки  требуется, чтобы  (), для этого нужно из элементов строки вычесть элементы преобразованной строки , умноженной на : '
+      runs=[('4.3.2.', None, None, None, None), ('\xa0В столбце ', None, None, None, None), (' во всех строках кроме строки ', None, None, None, None), (' требуется, чтобы ', None, None, None, None)]
+[84] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[85] P style='Normal' align=None indent=None ls=None before=None after=None text='4.3.3.\xa0Переобозначить строку  как ;'
+      runs=[('4.3.3.', None, None, None, None), ('\xa0', None, None, None, None), ('Переобозначить строку ', None, None, None, None), (' как ', None, None, None, None)]
+[86] P style='Normal' align=None indent=None ls=None before=None after=None text='4.4.\xa0Переход на шаг 4;'
+      runs=[('4.4.', None, None, None, None), ('\xa0', None, None, None, None), ('Переход на шаг 4;', None, None, None, None)]
+[87] P style='Normal' align=None indent=None ls=None before=None after=None text='5.\xa0Проверить оптимальность решения. Если решение является неоптимальным, то сменить базис, переход на шаг 5.'
+      runs=[('5.', None, None, None, None), ('\xa0Проверить оптимальность решения. Если решение является неоптимальным, то сменить базис, переход на шаг 5.', None, None, None, None)]
+[88] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно проверить строку :'
+      runs=[('Для этого нужно проверить строку ', None, None, None, None), (':', None, None, None, None)]
+[89] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0если задача на минимум и среди элементов   положительных значений нет, то решение является оптимальным;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('е', None, None, None, None), ('сли задача на минимум и среди элементов ', None, None, None, None)]
+[90] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0если задача на максимум и среди элементов   отрицательных значений нет, то решение является оптимальным.'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('е', None, None, None, None), ('сли задача на максимум и среди элементов ', None, None, None, None)]
+[91] P style='Normal' align=None indent=None ls=None before=None after=None text='Иначе сменить базис:'
+      runs=[('Иначе сменить базис:', None, None, None, None)]
+[92] P style='Normal' align=None indent=None ls=None before=None after=None text='5.1.\xa0Определить переменную  , которую нужно ввести в базис.'
+      runs=[('5.1.', None, None, None, None), ('\xa0', None, None, None, None), ('Определить переменную ', None, None, None, None), (' , которую нужно ввести в базис.', None, None, None, None)]
+[93] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно:'
+      runs=[('Для этого нужно:', None, None, None, None)]
+[94] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0если задача на минимум, то в строке 𝐹 среди элементов   найти максимальное значение, обозначение столбца с найденным значением соответствует переменной  , которую нужно ввести в базис;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('е', None, None, None, None), ('сли задача на минимум, то в строке ', None, None, None, None)]
+[95] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0если задача на максимум, то в строке 𝐹 среди элементов   найти минимальное значение, обозначение столбца с найденным значением соответствует переменной  , которую нужно ввести в базис;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('е', None, None, None, None), ('сли задача на максимум, то в строке ', None, None, None, None)]
+[96] P style='Normal' align=None indent=None ls=None before=None after=None text='5.2.\xa0Определить переменную , которую нужно вывести из базиса.'
+      runs=[('5.2.', None, None, None, None), ('\xa0Определить переменную ', None, None, None, None), (', которую нужно вывести из базиса.', None, None, None, None)]
+[97] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно вычислить оценки для положительных элементов столбца 𝑥𝑠 последующей формуле:  для  . Если все , то задача не ограничена (если задача на минимум, то ; если задача на максимум, то )! Среди оценок  найти минимальное значение, обозначение строки с найденным значением соответствует переменной , которую нужно вывести из базиса;'
+      runs=[('Для этого нужно вычислить оценки для положительных элементов столбца ', None, None, None, None), ('𝑥𝑠', 'Cambria Math', None, None, None), (' последующей формуле: ', None, None, None, None), (' для ', None, None, None, None)]
+[98] P style='Normal' align=None indent=None ls=None before=None after=None text='5.3.\xa0Преобразовать симплекс-таблицу (ввести в базис переменную  вместо переменной ).'
+      runs=[('5.3.', None, None, None, None), ('\xa0Преобразовать симплекс-таблицу (ввести в базис переменную ', None, None, None, None), (' вместо переменной ', None, None, None, None), (').', None, None, None, None)]
+[99] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно выполнить следующие преобразования:'
+      runs=[('Для этого нужно выполнить следующие преобразования:', None, None, None, None)]
+[100] P style='Normal' align=None indent=None ls=None before=None after=None text='5.3.1.\xa0В столбце  в строке  требуется, чтобы , для этого нужно поделить все элементы строки на : '
+      runs=[('5.3.1.', None, None, None, None), ('\xa0В столбце ', None, None, None, None), (' в строке ', None, None, None, None), (' требуется, чтобы ', None, None, None, None)]
+[101] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[102] P style='Normal' align=None indent=None ls=None before=None after=None text='5.3.2.\xa0В столбце  во всех строках кроме строки  требуется, чтобы  (), для этого нужно из элементов строки вычесть элементы преобразованной строки , умноженной на :'
+      runs=[('5.3.2.', None, None, None, None), ('\xa0В столбце ', None, None, None, None), (' во всех строках кроме строки ', None, None, None, None), (' требуется, чтобы ', None, None, None, None)]
+[103] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[104] P style='Normal' align=None indent=None ls=None before=None after=None text='5.3.3.\xa0Переобозначить строку  как ;'
+      runs=[('5.3.3.', None, None, None, None), ('\xa0', None, None, None, None), ('Переобозначить строку ', None, None, None, None), (' как ', None, None, None, None)]
+[105] P style='Normal' align=None indent=None ls=None before=None after=None text='5.4.\xa0Переход на шаг 5;'
+      runs=[('5.4.', None, None, None, None), ('\xa0Переход на шаг 5', None, None, None, None), (';', None, None, None, None)]
+[106] P style='Normal' align=None indent=None ls=None before=None after=None text='6.\xa0Определить решение задачи.'
+      runs=[('6.', None, None, None, None), ('\xa0Определить решение задачи.', None, None, None, None)]
+[107] P style='Normal' align=None indent=None ls=None before=None after=None text='Для этого нужно:'
+      runs=[('Для этого нужно:', None, None, None, None)]
+[108] P style='Normal' align=None indent=None ls=None before=None after=None text='6.1.\xa0Получить значение целевой функции ;'
+      runs=[('6.1.', None, None, None, None), ('\xa0Получить значение целевой функции ', None, None, None, None), (';', None, None, None, None)]
+[109] P style='Normal' align=None indent=None ls=None before=None after=None text='6.2.\xa0Получить значения базисных переменных как значения ;'
+      runs=[('6.2', None, None, None, None), ('.', None, None, None, None), ('\xa0Получить значения базисных переменных как значения ', None, None, None, None), (';', None, None, None, None)]
+[110] P style='Normal' align=None indent=None ls=None before=None after=None text='6.3.\xa0Переменные, которые не входят в базис, имеют нулевое значение.'
+      runs=[('6.3.', None, None, None, None), ('\xa0Переменные, которые не входят в базис, имеют нулевое значение.', None, None, None, None)]
+[111] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[112] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='2 ПРОГРАММНАЯ РЕАЛИЗАЦИЯ СИМПЛЕКС-МЕТОДА'
+      runs=[('2', None, None, None, None), (' ПРОГРАММНАЯ РЕАЛИЗАЦИЯ СИМПЛЕКС-МЕТОДА', None, None, None, None)]
+[113] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[114] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Разработанная программа представляет собой консольное приложение, предназначенное для решения задач линейного программирования с использованием симплекс-метода. Основная задача программы заключается в автоматизации процесса поиска оптимального решения, начиная с ввода математической модели и заканчивая получением значений исходных переменных и целевой функции.'
+      runs=[('Разработанная программа представляет собой консольное приложение, предназначенное для решения задач линейного программирования с использованием симплекс-метода. Основная задача программы заключается в автоматизации процесса поиска оптимального решения, начиная с ввода математической модели и заканчивая получением значений исходных переменных и целевой функции.', None, None, None, None)]
+[115] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Реализация поддерживает задачи как на максимизацию, так и на минимизацию целевой функции. Пользователь самостоятельно задаёт количество переменных и ограничений, коэффициенты целевой функции, коэффициенты при переменных в ограничениях, знаки неравенств и свободные члены. В качестве ограничений поддерживаются знаки «меньше или равно» (<=) и «больше или равно» (>=), а все исходные переменные предполагаются неотрицательными.'
+      runs=[('Реализация поддерживает задачи как на максимизацию, так и на минимизацию целевой функции. Пользователь самостоятельно задаёт количество переменных и ограничений, коэффициенты целевой функции, коэффициенты при переменных в ограничениях, знаки неравенств и свободные члены. В качестве ограничений поддерживаются знаки «меньше или равно» (<=) и «больше или равно» (>=), а все исходные переменные предполагаются неотрицательными.', None, None, None, None)]
+[116] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='После ввода исходных данных программа автоматически формирует каноническую форму задачи. Для этого создаются дополнительные переменные, которые позволяют преобразовать исходные ограничения в равенства. В случае ограничений со знаком «>=» выполняется соответствующее преобразование коэффициентов. Также предусмотрена обработка ограничений с отрицательными свободными членами.'
+      runs=[('После ввода исходных данных программа автоматически формирует каноническую форму задачи. Для этого создаются дополнительные переменные, которые позволяют преобразовать исходные ограничения в равенства. В случае ограничений со знаком ', None, None, None, None), ('«', None, None, None, None), ('>=', None, None, None, None), ('»', None, None, None, None)]
+[117] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Основой вычислительной части является симплекс-таблица, в которой хранятся коэффициенты при всех переменных, свободные члены и информация о текущем базисе. Для хранения таблицы используется структура ArrayList<ArrayList<Double>>, а для отслеживания базисных и всех участвующих в вычислениях переменных используются ArrayList<String>.'
+      runs=[('Основой вычислительной части является симплекс-таблица, в которой хранятся коэффициенты при всех переменных, свободные члены и информация о текущем базисе. Для хранения таблицы используется структура ArrayList<ArrayList<Double>>, а для отслеживания базисных и всех участвующих в вычислениях переменных используются ArrayList<String>.', None, None, None, None)]
+[118] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Работа алгоритма разделена на несколько основных этапов.'
+      runs=[('Работа алгоритма разделена на несколько основных этапов.', None, None, None, None)]
+[119] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='На первом этапе выполняется проверка допустимости текущего решения. Программа анализирует значения свободных членов симплекс-таблицы. Если среди них присутствуют отрицательные значения, выбирается строка с минимальным свободным членом и определяется разрешающий столбец. После этого выполняется смена базиса, в результате которой одна переменная выводится из базиса, а другая вводится в него. Данный процесс повторяется до получения допустимого решения либо до обнаружения ситуации, при которой выполнить очередную смену базиса невозможно.'
+      runs=[('На первом этапе выполняется проверка допустимости текущего решения. Программа анализирует значения свободных членов симплекс-таблицы. Если среди них присутствуют отрицательные значения, выбирается строка с минимальным свободным членом и определяется разрешающий столбец. После этого выполняется смена базиса, в результате которой одна переменная выводится из базиса, а другая вводится в него. Данный процесс повторяется до получения допустимого решения либо до обнаружения ситуации, при которой выполнить очередную смену базиса невозможно.', None, None, None, None)]
+[120] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='На втором этапе выполняется проверка оптимальности. В зависимости от выбранного типа задачи анализируются коэффициенты строки целевой функции. Если условие оптимальности не выполняется, программа выбирает переменную для ввода в базис, после чего рассчитывает оценки для определения переменной, которая должна быть выведена из базиса. В качестве разрешающей строки выбирается строка с минимальным положительным отношением свободного члена к соответствующему коэффициенту разрешающего столбца.'
+      runs=[('На втором этапе выполняется проверка оптимальности. В зависимости от выбранного типа задачи анализируются коэффициенты строки целевой функции. Если условие оптимальности не выполняется, программа выбирает переменную для ввода в базис, после чего рассчитывает оценки для определения переменной, которая должна быть выведена из базиса. В качестве разрешающей строки выбирается строка с минимальным положительным отношением свободного члена к соответствующему коэффициенту разрешающего столбца.', None, None, None, None)]
+[121] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='После определения разрешающего элемента выполняется пересчёт симплекс-таблицы методом Жордана-Гаусса. Сначала все элементы разрешающей строки делятся на разрешающий элемент, после чего остальные строки преобразуются таким образом, чтобы в разрешающем столбце остались нулевые значения. В результате получается новая симплекс-таблица с обновлённым базисом.'
+      runs=[('После определения разрешающего элемента выполняется пересчёт симплекс-таблицы методом Жордана-Гаусса. Сначала все элементы разрешающей строки делятся на разрешающий элемент, после чего остальные строки преобразуются таким образом, чтобы в разрешающем столбце остались нулевые значения. В результате получается новая симплекс-таблица с обновлённым базисом.', None, None, None, None)]
+[122] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Отдельное внимание уделено выводу промежуточных вычислений. Программа отображает начальную каноническую форму, исходную симплекс-таблицу, текущий базис, результаты проверок допустимости и оптимальности, выбранные разрешающие элементы, а также операции преобразования строк. После каждой смены базиса выводится обновлённая таблица. Это позволяет не только получить конечный результат, но и проследить последовательность выполнения симплекс-метода, а также сопоставить вычисления программы с ручным решением.'
+      runs=[('Отдельное внимание уделено выводу промежуточных вычислений. Программа отображает начальную каноническую форму, исходную симплекс-таблицу, текущий базис, результаты проверок допустимости и оптимальности, выбранные разрешающие элементы, а также операции преобразования строк. После каждой смены базиса выводится обновлённая таблица. Это позволяет не только получить конечный результат, но и проследить последовательность ', None, None, None, None), ('выполнения симплекс-метода, а также сопоставить вычисления программы с ручным решением.', None, None, None, None)]
+[123] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='По завершении работы алгоритма программа определяет значения исходных переменных. Для базисных переменных значения берутся из столбца свободных членов, а небазисным переменным присваивается ноль. После этого выводятся значения x1, x2 и остальных исходных переменных, а также итоговое значение целевой функции с указанием того, выполнялась задача на максимизацию или минимизацию.'
+      runs=[('По завершении работы алгоритма программа определяет значения исходных переменных. Для базисных переменных значения берутся из столбца свободных членов, а небазисным переменным присваивается ноль. После этого выводятся значения x1, x2 и остальных исходных переменных, а также итоговое значение целевой функции с указанием того, выполнялась задача на максимизацию или минимизацию.', None, None, None, None)]
+[124] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='Несмотря на универсальность выбранного подхода, разработанная реализация имеет определённые ограничения. В частности, программа поддерживает ограничения только двух типов: <= и >=. Ограничения в виде равенств на текущем этапе не реализованы. Кроме того, используемый алгоритм выбора разрешающих элементов основан на последовательности действий, представленной в методических указаниях, и не является полноценной реализацией двухфазного симплекс-метода. По этой причине программа не гарантирует корректное решение абсолютно всех возможных задач линейного программирования. В частности, отдельной проверки на вырожденность и зацикливание симплекс-метода не предусмотрено, хотя установлено ограничение на максимальное количество итераций.'
+      runs=[('Несмотря на универсальность выбранного подхода, разработанная реализация имеет определённые ограничения. В частности, программа поддерживает ограничения только двух типов: <= и >=. Ограничения в виде равенств на текущем этапе не реализованы. Кроме того, используемый алгоритм выбора разрешающих элементов основан на последовательности действий, представленной в методических указаниях, и не является полноценной реализацией двухфазного симплекс-метода. По этой причине программа не гарантирует корректное решение абсолютно всех возможных задач линейного программирования. В частности, отдельной проверки на вырожденность и зацикливание симплекс-метода не предусмотрено, хотя установлено ограничение на максимальное количество итераций.', None, None, None, None)]
+[125] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='В ходе разработки также учитывалось, что вычисления выполняются с использованием типа double, поэтому из-за особенностей представления вещественных чисел могут возникать незначительные погрешности. Для их обработки используется небольшая допустимая погрешность EPS, а округление применяется непосредственно при выводе результатов, не затрагивая основные вычисления.'
+      runs=[('В ходе разработки также учитывалось, что вычисления выполняются с использованием типа double, поэтому из-за особенностей представления вещественных чисел могут возникать незначительные погрешности. Для их обработки используется небольшая допустимая погрешность EPS, а округление применяется непосредственно при выводе результатов, не затрагивая основные вычисления.', None, None, None, None)]
+[126] P style='Название таблицы' align=None indent=None ls=None before=None after=None text='В результате была получена консольная программа, позволяющая автоматизировать основные этапы решения задач линейного программирования симплекс-методом. Реализация охватывает ввод исходной математической модели, преобразование её к каноническому виду, построение симплекс-таблицы, поиск допустимого и оптимального решений, смену базиса и вывод итоговых результатов. Дополнительно программа предоставляет подробную информацию о промежуточных вычислениях, что делает её удобной не только для получения ответа, но и для изучения самого принципа работы симплекс-метода.'
+      runs=[('В результате была получена консольная программа, позволяющая автоматизировать основные этапы решения задач линейного программирования симплекс-методом. Реализация охватывает ввод исходной математической модели, преобразование её к каноническому виду, ', None, None, None, None), ('построение симплекс-таблицы, поиск допустимого и оптимального решений, смену базиса и вывод итоговых результатов. Дополнительно программа предоставляет подробную информацию о промежуточных вычислениях, что делает её удобной не только для получения ответа, но и для изучения самого принципа работы симплекс-метода.', None, None, None, None), ('', None, None, None, None)]
+[127] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='3 РЕШЕНИЕ ЗАДАЧ ЛИНЕЙНОГО ПРОГРАММИРОВАНИЯ'
+      runs=[('3 РЕШЕНИЕ ЗАДАЧ ЛИНЕЙНОГО ПРОГРАММИРОВАНИЯ', None, None, None, None)]
+[128] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[129] P style='Heading 2' align=None indent=None ls=None before=0 after=None text='3.1 Задача о ресурсах'
+      runs=[('3.1', None, None, None, None), (' Задача о ресурсах', None, None, None, None)]
+[130] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[131] P style='Normal' align=None indent=None ls=None before=None after=None text='Задача о ресурсах – вид задачи линейного программирования о составлении оптимального плана выпуска изделий нескольких типов при наличии ограничений на ресурсы, необходимые для изготовления этих изделий. На рисунке\xa03.1 представлено условие сгенерированной с помощью электронного курса задачи о ресурсах.'
+      runs=[('Задача о ресурсах – вид задачи линейного программирования о составлении оптимального плана выпуска изделий нескольких типов при наличии ограничений на ресурсы, необходимые для изготовления этих изделий.', None, None, None, None), (' На рисунке\xa03.1 представлено условие сгенерированной с помощью электронного курса задачи о ресурсах.', None, None, None, None)]
+[132] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[133] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.1 – Условие задачи о ресурсах'
+      runs=[('Рисунок\xa03.1 – Условие задачи о ресурсах', None, None, None, None)]
+[134] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[135] P style='Normal' align=None indent=None ls=None before=None after=None text='По условию задачи составляем математическую модель задачи:'
+      runs=[('По условию задачи составля', None, None, None, None), ('ем математическую модель задачи:', None, None, None, None)]
+[136] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[137] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[138] P style='Normal' align=None indent=None ls=None before=None after=None text='Применив симплекс-метод, получаем следующее оптимальное решение данной задачи линейного программирования: изготовление  изделий первого типа и  изделие второго типа.'
+      runs=[('Применив симплекс-метод, получаем следующее оптимальное решение данной задачи линейного программирования: изготовление ', None, None, None, None), (' ', None, None, None, None), ('изделий первого типа и ', None, None, None, None), (' ', None, None, None, None)]
+[139] P style='Normal' align=None indent=None ls=None before=None after=None text='Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. На рисунке\xa03.2 представлен ввод математической модели.'
+      runs=[('Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. На рисунке\xa03.2 представлен ввод математической модели.', None, None, None, None)]
+[140] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[141] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.2 – Ввод условия задачи о ресурсах в программу'
+      runs=[('Рисунок\xa03.2 – Ввод условия задачи о ресурсах в программу', None, None, None, None)]
+[142] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[143] P style='Normal' align=None indent=None ls=None before=None after=None text='В результате выполнения программы получено решение, представленное на рисунке\xa03.3.'
+      runs=[('В результате выполнения программы получено решение, представленное на рисунке\xa03.3.', None, None, None, None)]
+[144] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[145] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.3 – Решение задачи о ресурсах с помощью программы'
+      runs=[('Рисунок\xa03.3 – Решение задачи о ресурсах с помощью программы', None, None, None, None)]
+[146] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[147] P style='Normal' align=None indent=None ls=None before=None after=None text='Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.'
+      runs=[('Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.', None, None, None, None)]
+[148] P style='Heading 2' align=None indent=None ls=None before=0 after=None text='3.2 Транспортная задача'
+      runs=[('3.2 Транспортная задача', None, None, None, None)]
+[149] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[150] P style='Normal' align=None indent=None ls=None before=None after=None text='Транспортная задача – вид задачи линейного программирования об определении оптимального плана перевозок однородного ресурса от поставщиков к потребителям. На рисунке\xa03.4 представлено условие сгенерированной с помощью электронного курса транспортной задачи.'
+      runs=[('Транспортная задача – вид задачи линейного программирования об определении оптимального плана перевозок однородного ресурс', None, None, None, None), ('а от поставщиков к потребителям', None, None, None, None), ('.', None, None, None, None), (' На рисунке\xa03.4 представлено условие сгенерированной с помощью электронного курса транспортной задачи.', None, None, None, None)]
+[151] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[152] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.4 – Условие транспортной задачи'
+      runs=[('Рисунок\xa03.4 – Условие транспортной задачи', None, None, None, None)]
+[153] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[154] P style='Normal' align=None indent=None ls=None before=None after=None text='По условию задачи составляем математическую модель задачи:'
+      runs=[('По условию задачи составля', None, None, None, None), ('ем математическую модель задачи:', None, None, None, None)]
+[155] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[156] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[157] P style='Normal' align=None indent=None ls=None before=None after=None text='Применив метод потенциалов, получаем следующее оптимальное решение данной задачи линейного программирования:'
+      runs=[('Применив метод потенциалов, получаем следующее оптимальное решение данной задачи линейного программирования:', None, None, None, None)]
+[158] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 1-го поставщика к 2-му потребителю;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[159] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 1-го поставщика к 3-му потребителю;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[160] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 1-го поставщика к 4-му потребителю;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[161] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 2-го поставщика к 4-му потребителю;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[162] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 3-го поставщика к 1-му потребителю;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[163] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0перевозка  ресурсов от 3-го поставщика к 4-му потребителю.'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('перевозка ', None, None, None, None), (' ', None, None, None, None)]
+[164] P style='Normal' align=None indent=None ls=None before=None after=None text='Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. Так как ограничения\n4-7 являются уравнениями, то применение симплекс метода возможно только путем введения дополнительных фиктивных переменных. Для простоты можно представить данные ограничения в виде неравенств со знаком , то есть появляется возможность получения потребителями ресурсов более чем им требуется. Учитывая то, что решаемая транспортная задача является закрытой, то такое изменение ограничений никак не повлияет на итоговый ответ. На рисунке\xa03.5 представлен ввод математической модели.'
+      runs=[('Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. Так как ограничения', None, None, None, None), ('\n', None, None, None, None), ('4-7 являются уравнениями, то применение симплекс метода возможно только путем введения дополнительных фиктивных переменных. Для простоты можно представить данные ограничения в виде неравенств со знаком ', None, None, None, None), (', то есть появляется возможность получения потребителями ресурсов более чем им требуется. Учитывая то, что решаемая транспортная задача является закрытой, то такое изменение ограничений никак не повлияет на итоговый ответ. ', None, None, None, None)]
+[165] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[166] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.5 – Ввод условия транспортной задачи в программу'
+      runs=[('Рисунок\xa03.5 – Ввод условия транспортной задачи в программу', None, None, None, None)]
+[167] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[168] P style='Normal' align=None indent=None ls=None before=None after=None text='В результате выполнения программы получено решение, представленное на рисунке\xa03.6.'
+      runs=[('В результате выполнения программы получено решение, представленное на рисунке\xa03.6.', None, None, None, None)]
+[169] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[170] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.6 – Решение транспортной задачи с помощью программы'
+      runs=[('Рисунок\xa03.6 – Решение транспортной задачи с помощью программы', None, None, None, None)]
+[171] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[172] P style='Normal' align=None indent=None ls=None before=None after=None text='Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.'
+      runs=[('Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.', None, None, None, None)]
+[173] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[174] P style='Heading 2' align=None indent=None ls=None before=0 after=None text='3.3 Задача о назначениях'
+      runs=[('3.3 Задача о назначениях', None, None, None, None)]
+[175] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[176] P style='Normal' align=None indent=None ls=None before=None after=None text='Задача о назначениях – вид задачи линейного программирования об оптимальном распределении некоторого числа задач между работниками при условии взаимного соответствия между множествами задач и работников. На\xa0рисунке\xa03.7 представлено условие сгенерированной с помощью электронного курса задачи о назначениях.'
+      runs=[('Задача о назначениях – вид задачи линейного программирования об оптимальном распределении некоторого числа задач между работниками при условии взаимного соответствия между', None, None, None, None), (' множествами задач и работников', None, None, None, None), ('.', None, None, None, None), (' На\xa0рисунке\xa03.7 представлено условие сгенерированной с помощью электронного курса задачи о назначениях.', None, None, None, None)]
+[177] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[178] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.7 – Условие задачи о назначениях'
+      runs=[('Рисунок\xa03.7 – Условие задачи о назначениях', None, None, None, None)]
+[179] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[180] P style='Normal' align=None indent=None ls=None before=None after=None text='По условию задачи составляем математическую модель задачи:'
+      runs=[('По условию задачи составля', None, None, None, None), ('ем математическую модель задачи:', None, None, None, None)]
+[181] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[182] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[183] P style='Normal' align=None indent=None ls=None before=None after=None text='Применив венгерский метод, получаем следующее оптимальное решение данной задачи линейного программирования:'
+      runs=[('Применив венгерский метод, получаем следующее оптимальное решение данной задачи линейного программирования:', None, None, None, None)]
+[184] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0работник №1 выполняет задачу №4;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('работник №1 выполняет задачу №4;', None, None, None, None)]
+[185] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0работник №2 выполняет задачу №3;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('работник №2 выполняет задачу №3;', None, None, None, None)]
+[186] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0работник №3 выполняет задачу №1;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('работник №3 выполняет задачу №1;', None, None, None, None)]
+[187] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0работник №4 выполняет задачу №5;'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('работник №4 выполняет задачу №5;', None, None, None, None)]
+[188] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0работник №5 выполняет задачу №2.'
+      runs=[('-', None, None, None, None), ('\xa0', None, None, None, None), ('работник №5 выполняет задачу №2.', None, None, None, None)]
+[189] P style='Normal' align=None indent=None ls=None before=None after=None text='Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. Так как ограничения\n1-10 являются уравнениями, то применение симплекс метода возможно только путем введения дополнительных фиктивных переменных. Для простоты можно:'
+      runs=[('Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода. Так как ограничения', None, None, None, None), ('\n', None, None, None, None), ('1-10 являются уравнениями, то применение симплекс метода возможно только путем введения дополнительных фиктивных переменных. Для простоты можно:', None, None, None, None)]
+[190] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0представить ограничения 1-5 в виде неравенств со знаком , то есть появляется возможность выполнения работником менее одной задачи;'
+      runs=[('-\xa0представить ограничения 1-5 в виде неравенств со знаком ', None, None, None, None), (', то есть появляется возможность выполнения работником менее одной задачи;', None, None, None, None)]
+[191] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0представить ограничения 6-10 в виде неравенств со знаком , то есть появляется возможность выполнения задачи более чем одним работником;'
+      runs=[('-\xa0представить ограничения 6-10 в виде неравенств со знаком ', None, None, None, None), (', то есть появляется возможность выполнения задачи более чем одним работником;', None, None, None, None)]
+[192] P style='Normal' align=None indent=None ls=None before=None after=None text='-\xa0не рассматривать ограничение целочисленности переменных.'
+      runs=[('-\xa0не рассматривать ограничение целочисленности переменных.', None, None, None, None)]
+[193] P style='Normal' align=None indent=None ls=None before=None after=None text='Однако такие допущения могут привести к дробным назначениям, то есть когда работником выполняется часть одной и часть другой задачи.'
+      runs=[('Однако такие допущения могут привести к дробным назначениям, то есть когда работником выполняется часть одной и часть другой задачи.', None, None, None, None)]
+[194] P style='Normal' align=None indent=None ls=None before=None after=None text='На рисунке\xa03.8 представлен ввод математической модели.'
+      runs=[('На рисунке\xa03.8 представлен ввод математической модели.', None, None, None, None)]
+[195] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[196] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.8 – Ввод условия задачи о назначениях в программу'
+      runs=[('Рисунок\xa03.8 – Ввод условия задачи о назначениях в программу', None, None, None, None)]
+[197] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[198] P style='Normal' align=None indent=None ls=None before=None after=None text='В результате выполнения программы получено решение, представленное на рисунке\xa03.9.'
+      runs=[('В результате выполнения программы получено решение, представленное на рисунке\xa03.9.', None, None, None, None)]
+[199] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[200] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.9 – Решение задачи о назначениях с помощью программы'
+      runs=[('Рисунок\xa03.9 – Решение задачи о назначениях с помощью программы', None, None, None, None)]
+[201] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[202] P style='Normal' align=None indent=None ls=None before=None after=None text='Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.'
+      runs=[('Результаты, полученные с помощи решения программы абсолютно совпали со значениями, полученными в ходе решения вручную.', None, None, None, None)]
+[203] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[204] P style='Heading 2' align=None indent=None ls=None before=0 after=None text='3.4 Задача коммивояжера'
+      runs=[('3.4 Задача коммивояжера', None, None, None, None)]
+[205] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[206] P style='Normal' align=None indent=None ls=None before=None after=None text='Задача коммивояжёра – вид задачи целочисленного линейного программирования об определении оптимального маршрута, проходящего через указанные пункты назначения только по одному разу с последующим возвратом в исходный пункт. На рисунке\xa03.10 представлено условие сгенерированной с помощью электронного курса задачи коммивояжера.'
+      runs=[('Задача коммивояжёра – вид задачи целочисленного линейного программирования об определении оптимального маршрута, проходящего через указанные пункты назначения только по одному разу с последу', None, None, None, None), ('ющим возвратом в исходный пункт', None, None, None, None), ('.', None, None, None, None), (' На рисунке\xa03.10 представлено условие сгенерированной с помощью электронного курса задачи коммивояжера.', None, None, None, None)]
+[207] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[208] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text='Рисунок\xa03.10 – Условие задачи коммивояжера'
+      runs=[('Рисунок\xa03.10 – Условие задачи коммивояжера', None, None, None, None)]
+[209] P style='Normal' align=CENTER (1) indent=None ls=1.0 before=None after=None text=''
+      runs=[]
+[210] P style='Normal' align=None indent=None ls=None before=None after=None text='По условию задачи составляем математическую модель задачи:'
+      runs=[('По условию задачи составля', None, None, None, None), ('ем математическую модель задачи:', None, None, None, None)]
+[211] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[212] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[213] P style='Normal' align=None indent=None ls=None before=None after=None text='Применив метод ветвей и границ, получаем следующее оптимальное решение данной задачи линейного программирования: маршрут пункт №1 → пункт №5 → пункт №4 → пункт №2 → пункт №3→ пункт №1.'
+      runs=[('Применив метод', None, None, None, None), (' ', None, None, None, None), ('ветвей и границ, получаем следующее оптимальное решение данной задачи линейного программирования: маршрут пункт №1 → пункт №5 → пункт №4 → пункт №2 → пункт №3→ пункт №1.', None, None, None, None)]
+[214] P style='Normal' align=None indent=None ls=None before=None after=None text='Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода.'
+      runs=[('Далее решим данную задачу с использованием разработанной программной реализации алгоритма симплекс-метода.', None, None, None, None)]
+[215] P style='Normal' align=None indent=None ls=None before=None after=None text='Решение представлено на рисунках 3.11 и 3.12'
+      runs=[('Решение представлено на рисунках 3.11 и 3.12', None, None, None, None)]
+[216] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[217] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=228600 text='Рисунок 3.11'
+      runs=[('Рисунок 3.11', None, None, None, None)]
+[218] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[219] P style='Normal' align=CENTER (1) indent=0 ls=1.0 before=None after=None text='Рисунок 3.12'
+      runs=[('Рисунок 3.12', None, None, None, None)]
+[220] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[221] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='Заключение'
+      runs=[('Заключение', None, None, None, None)]
+[222] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[223] P style='Normal' align=None indent=None ls=None before=None after=None text='В ходе выполнения индивидуального задания какие результаты были получены и какие выводы были сделаны.'
+      runs=[('В ходе выполнения индивидуального задания ', None, None, None, None), ('какие результаты были получены и какие выводы были сделаны', None, None, None, None), ('.', None, None, None, None)]
+[224] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[('', None, None, None, None)]
+[225] P style='Heading 1' align=None indent=None ls=None before=0 after=None text='Приложение А\n(обязательное)\nЛистинг программы'
+      runs=[('Приложение А', None, None, None, None), ('\n(обязательное)', None, None, None, None), ('\nЛистинг программы', None, None, None, None)]
+[226] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
+[227] P style='Normal' align=None indent=None ls=None before=None after=None text='Листинг программы (полностью либо основные классы/функции).'
+      runs=[('Листинг программы (полностью либо основные классы/функции).', None, None, None, None)]
+[228] P style='Normal' align=None indent=None ls=None before=None after=None text=''
+      runs=[]
