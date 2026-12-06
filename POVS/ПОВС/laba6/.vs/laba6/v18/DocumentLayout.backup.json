@@ -7,16 +7,12 @@
       "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\laba6.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A3 9$  \u0022     ",
+      "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\laba6.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       $ \u00A3 9$  \u0022     "
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap1.bmp||{58961B49-13E0-48C0-9258-13CBC4D40279}",
-      "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\bitmap1.bmp||{58961B49-13E0-48C0-9258-13CBC4D40279}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap2.bmp||{58961B49-13E0-48C0-9258-13CBC4D40279}",
-      "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\bitmap2.bmp||{58961B49-13E0-48C0-9258-13CBC4D40279}"
+      "AbsoluteMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       \u011F ! 9$  \u0022     ",
+      "RelativeMoniker": "D:0:0:{4175A244-BF1F-4B98-B3D0-7106A4D232CD}|laba6\\laba6.vcxproj|solutionrelative:laba6\\laba6.rc||{177559E0-D141-11D0-92DF-00A0C9138C45}|,   b e g i n       \u011F ! 9$  \u0022     "
     }
   ],
   "DocumentGroupContainers": [
@@ -26,44 +22,31 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "bitmap2.bmp",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap2.bmp",
-              "RelativeDocumentMoniker": "laba6\\bitmap2.bmp",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap2.bmp",
-              "RelativeToolTip": "laba6\\bitmap2.bmp",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
-              "WhenOpened": "2026-11-28T11:24:37.587Z",
-              "EditorCaption": ""
+              "DocumentIndex": 1,
+              "Title": "laba6.rc - IDR_MENU1 - Menu",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc",
+              "RelativeDocumentMoniker": "laba6\\laba6.rc",
+              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc - IDR_MENU1 - Menu",
+              "RelativeToolTip": "laba6\\laba6.rc - IDR_MENU1 - Menu",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-06T13:37:32.716Z",
+              "EditorCaption": " - IDR_MENU1 - Menu"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "bitmap1.bmp",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap1.bmp",
-              "RelativeDocumentMoniker": "laba6\\bitmap1.bmp",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\bitmap1.bmp",
-              "RelativeToolTip": "laba6\\bitmap1.bmp",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
-              "WhenOpened": "2026-11-28T11:24:35.369Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Resource.h",
-              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\resource.h",
-              "RelativeDocumentMoniker": "laba6\\resource.h",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\resource.h",
-              "RelativeToolTip": "laba6\\resource.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-28T11:08:20.969Z",
-              "EditorCaption": ""
+              "Title": "laba6.rc - String Table",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc",
+              "RelativeDocumentMoniker": "laba6\\laba6.rc",
+              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.rc - String Table",
+              "RelativeToolTip": "laba6\\laba6.rc - String Table",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-06T12:55:31.912Z",
+              "EditorCaption": " - String Table"
             },
             {
               "$type": "Document",
@@ -71,9 +54,9 @@
               "Title": "laba6.cpp",
               "DocumentMoniker": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.cpp",
               "RelativeDocumentMoniker": "laba6\\laba6.cpp",
-              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.cpp",
-              "RelativeToolTip": "laba6\\laba6.cpp",
-              "ViewState": "AgIAAJAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAA==",
+              "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\laba6\\laba6\\laba6.cpp*",
+              "RelativeToolTip": "laba6\\laba6.cpp*",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAEsAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-25T09:52:44.599Z",
               "EditorCaption": ""

@@ -4,7 +4,7 @@
 #define WIDTH 0.7
 #define HEIGHT 0.7
 #define BUTTON_INDENT 0
-#define BUTTON_COUNT 1300
+#define BUTTON_COUNT 100
 #define BUTTON_HEIGHT 25
 #define BUTTON_WIDTH 140
 #define RADIO_WIDTH 160
@@ -65,6 +65,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     {
     case WM_CREATE:
     {
+        // if (INITIAL_ROW < 1 || INITIAL_ROW > BUTTON_COUNT) return -1;
         TCHAR buff[32];
 
         for (int i = 0; i < BUTTON_COUNT; i++)
@@ -109,7 +110,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         int contentHeight = BUTTON_COUNT * (BUTTON_HEIGHT + BUTTON_INDENT) - BUTTON_INDENT;
 
         scrollinfo.nMin = 0;
-        scrollinfo.nMax = (contentHeight > clientH) ? (contentHeight - clientH) : 0;
+        scrollinfo.nMax = contentHeight - clientH;
 
         SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
         InvalidateRect(hWnd, NULL, TRUE);
@@ -150,7 +151,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 }
             }
 
-            int buttonId = firstId + ((id - firstId) / 2) * 2;
+            int buttonId = firstId + (id - firstId) ;
 
             SendDlgItemMessage(hWnd, oldButtonId, BM_SETSTATE, FALSE, 0);
             SendDlgItemMessage(hWnd, oldButtonId + 1, BM_SETCHECK, BST_UNCHECKED, 0);
@@ -167,7 +168,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         SCROLLINFO scrollinfo = {};
         scrollinfo.cbSize = sizeof(scrollinfo);
         scrollinfo.fMask = SIF_ALL;
-
         GetScrollInfo(hWnd, SB_VERT, &scrollinfo);
 
         int oldPos = scrollinfo.nPos;
@@ -199,6 +199,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             break;
 
         case SB_THUMBTRACK:
+        case SB_THUMBPOSITION:
             scrollinfo.nPos = scrollinfo.nTrackPos;
             break;
         }

@@ -10,22 +10,19 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
 {
     WNDCLASS wc = {};
-    wc.lpfnWndProc   = WindowProc;
-    wc.hInstance     = hInstance;
+    wc.lpfnWndProc = WindowProc;
+    wc.hInstance = hInstance;
     wc.lpszClassName = TEXT("LABA6_CLASS");
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 
-    if (!RegisterClass(&wc))
-        return -1;
+    if (!RegisterClass(&wc)) return -1;
 
     TCHAR szTitle[LSTRING];
 
-    if (LoadString(hInstance, IDS_TITLE_FIRST, szTitle, LSTRING) == 0)
-        return -1;
+    if (LoadString(hInstance, IDS_APP_TITLE, szTitle, LSTRING) == 0) return -1;
 
-    int nWidth  = GetSystemMetrics(SM_CXSCREEN) / 2;
+    int nWidth = GetSystemMetrics(SM_CXSCREEN) / 2;
     int nHeight = GetSystemMetrics(SM_CYSCREEN) / 2;
-
 
     HWND hWnd = CreateWindow(
         wc.lpszClassName, szTitle, WS_OVERLAPPEDWINDOW,
@@ -33,8 +30,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
         (GetSystemMetrics(SM_CYSCREEN) - nHeight) / 2,
         nWidth, nHeight, NULL, NULL, hInstance, NULL);
 
-    if (!hWnd)
-        return -1;
+    if (!hWnd) return -1;
 
     ShowWindow(hWnd, nCmdShow);
 
@@ -63,7 +59,7 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
             if (hBrh)
             {
-                HBRUSH hOldBrh = (HBRUSH)SetClassLongPtr(hWnd, GCLP_HBRBACKGROUND, (LONG_PTR)hBrh);
+                HBRUSH hOldBrh = (HBRUSH)SetClassLongPtr(hWnd, GCLP_HBRBACKGROUND, (LONG_PTR)hBrh); // х, что меняем, на что
                 DeleteObject(hOldBrh);
             }
         }
@@ -74,35 +70,21 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     case WM_RBUTTONDOWN:
     {
         HINSTANCE hInst = (HINSTANCE)GetWindowLongPtr(hWnd, GWLP_HINSTANCE);
-        HMENU hMenu = CreatePopupMenu();
-        TCHAR szText[LSTRING];
-        UINT  nString;
+        HMENU hMenu = LoadMenu(hInst, MAKEINTRESOURCE(IDR_MENU1));
 
         if (!hMenu)
             return 0;
 
-        for (nString = IDS_TITLE_FIRST; nString <= IDS_TITLE_LAST; ++nString)
+        HMENU hPopupMenu = GetSubMenu(hMenu, 0);
+
+        if (hPopupMenu)
         {
-            if (LoadString(hInst, nString, szText, LSTRING) > 0)
-                AppendMenu(hMenu, MF_STRING, IDM_TITLE_BASE + (nString - IDS_TITLE_FIRST), szText);
+            POINT pt;
+            pt.x = (int)(short)LOWORD(lParam);
+            pt.y = (int)(short)HIWORD(lParam);
+            ClientToScreen(hWnd, &pt);
+            TrackPopupMenu(hPopupMenu, TPM_CENTERALIGN | TPM_TOPALIGN | TPM_RIGHTBUTTON, pt.x, pt.y, 0, hWnd, NULL);
         }
-
-
-        AppendMenu(hMenu, MF_SEPARATOR, 0, NULL);
-
-        if (LoadString(hInst, IDS_BITMAP1_NAME, szText, LSTRING) > 0)
-            AppendMenu(hMenu, MF_STRING, IDM_BITMAP1, szText);
-
-        if (LoadString(hInst, IDS_BITMAP2_NAME, szText, LSTRING) > 0)
-            AppendMenu(hMenu, MF_STRING, IDM_BITMAP2, szText);
-
-        POINT pt;
-        pt.x = (int)(short)LOWORD(lParam);
-        pt.y = (int)(short)HIWORD(lParam);
-        ClientToScreen(hWnd, &pt); // Из клиентского преобразует в значения окна Windows
-
-        //SetForegroundWindow(hWnd);
-        TrackPopupMenu(hMenu, TPM_CENTERALIGN | TPM_TOPALIGN | TPM_RIGHTBUTTON, pt.x, pt.y, 0, hWnd, NULL);
 
         DestroyMenu(hMenu);
 
@@ -114,14 +96,7 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         UINT nId = LOWORD(wParam);
         HINSTANCE hInst = (HINSTANCE)GetWindowLongPtr(hWnd, GWLP_HINSTANCE);
 
-        if (nId >= IDM_TITLE_BASE && nId < IDM_BITMAP1)
-        {
-            TCHAR szText[LSTRING];
-
-            if (LoadString(hInst, IDS_TITLE_FIRST + (nId - IDM_TITLE_BASE), szText, LSTRING) > 0)
-                SetWindowText(hWnd, szText);
-        }
-        else if (nId == IDM_BITMAP1)
+        if (nId == IDM_BITMAP1)
         {
             HBITMAP hBMP = LoadBitmap(hInst, MAKEINTRESOURCE(IDB_BITMAP1));
 
@@ -133,7 +108,7 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
                 if (hBrh)
                 {
                     HBRUSH hOldBrh = (HBRUSH)SetClassLongPtr(hWnd, GCLP_HBRBACKGROUND, (LONG_PTR)hBrh);
-                    
+
                     DeleteObject(hOldBrh);
                     InvalidateRect(hWnd, NULL, TRUE);
                 }
@@ -156,6 +131,17 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
                     InvalidateRect(hWnd, NULL, TRUE);
                 }
             }
+        }
+        else
+        {
+            HMENU hMenu = LoadMenu(hInst, MAKEINTRESOURCE(IDR_MENU1));
+            HMENU hPopupMenu = GetSubMenu(hMenu, 0);
+            TCHAR szText[LSTRING];
+
+            if (hPopupMenu && GetMenuString(hPopupMenu, nId, szText, LSTRING, MF_BYCOMMAND) > 0)
+                SetWindowText(hWnd, szText);
+
+            DestroyMenu(hMenu);
         }
 
         return 0;
