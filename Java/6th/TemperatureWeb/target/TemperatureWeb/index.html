@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Среднесуточная температура за месяц</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="page-header">
+        <h1>Среднесуточная температура за месяц</h1>
+        <p class="subtitle">Практическая работа №6, вариант 9</p>
+    </header>
+
+    <main class="card">
+        <p class="hint">
+            Программа читает список среднесуточных температур за месяц из файла
+            <code>WEB-INF/temperatures.txt</code> и определяет среднемесячную температуру,
+            количество дней теплее среднемесячной, количество дней холоднее заданного порога
+            и три самых тёплых дня месяца.
+        </p>
+
+        <form action="calculate" method="post">
+            <div class="field">
+                <label for="threshold">Пороговая температура для пункта «в», &deg;C</label>
+                <input type="number" id="threshold" name="threshold" step="0.1"
+                       min="-90" max="60" placeholder="например, -5" required>
+                <p class="field-hint">
+                    Считаются дни, когда температура была <strong>строго ниже</strong> этого значения.
+                    В методичке значение для пункта «в» не задано, поэтому его вводит пользователь.
+                </p>
+            </div>
+            <button type="submit" class="button">Выполнить расчёт</button>
+        </form>
+    </main>
+
+    <footer class="page-footer">Данные: WEB-INF/temperatures.txt (30 значений)</footer>
+</div>
+</body>
+</html>

@@ -87,8 +87,7 @@ public class Fourth {
             String qText = qField.getText().trim();
             String wText = wField.getText().trim();
 
-            if (qText.matches("\\d+(\\.\\d+)?") &&
-                    wText.matches("-?\\d+(\\.\\d+)?")) {
+            if (qText.matches("\\d+(\\.\\d+)?") && wText.matches("-?\\d+(\\.\\d+)?")) {
 
                 double parsedQ = Double.parseDouble(qText);
                 double parsedW = Double.parseDouble(wText);
@@ -113,7 +112,7 @@ public class Fourth {
             return;
         }
 
-        Graphics2D gr = (Graphics2D) renderPanel.getGraphics();
+        Graphics2D gr = (Graphics2D)renderPanel.getGraphics();
 
         if (gr == null) {
             return;
@@ -121,46 +120,32 @@ public class Fourth {
 
         renderPanel.update(gr);
 
-        gr.setRenderingHint(
-                RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON
-        );
+        //сглаживание углов
+        gr.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         int panelWidth = renderPanel.getWidth();
         int panelHeight = renderPanel.getHeight();
 
-        double segmentWidth = panelWidth * 0.7;
-        int startX = (int) ((panelWidth - segmentWidth) / 2);
+        double lineDistance = panelWidth * 0.7;
+        int startX = (int) ((panelWidth - lineDistance) / 2);
         int centerY = panelHeight / 2;
 
         gr.setColor(Color.BLACK);
-        gr.setStroke(new BasicStroke(2.0f));
+        gr.setStroke(new BasicStroke(2.0f)); // толщина линии в pt
 
-        Line2D.Double segment = new Line2D.Double(
-                startX,
-                centerY,
-                startX + segmentWidth,
-                centerY
-        );
+        Line2D.Double line = new Line2D.Double(startX, centerY, startX + lineDistance, centerY);
+        gr.draw(line);
 
-        gr.draw(segment);
-
-        double currentOffset = calculateDistance();
-        double scaledOffset = (currentOffset / q) * segmentWidth;
+        double pointPosition = calculateDistance();
+        double pointToScreen = (pointPosition / q) * lineDistance;
 
         double radius = 7.0;
-
-        Ellipse2D.Double point = new Ellipse2D.Double(
-                startX + scaledOffset - radius,
-                centerY - radius,
-                radius * 2.0,
-                radius * 2.0
-        );
+        Ellipse2D.Double point = new Ellipse2D.Double(startX + pointToScreen - radius, centerY - radius,
+                radius * 2.0, radius * 2.0);
 
         gr.setColor(Color.RED);
         gr.fill(point);
-
-        gr.dispose();
+        gr.dispose(); // освобождение граф. контекста
     }
 
     public void toggleSimulation() {
@@ -188,28 +173,24 @@ public class Fourth {
             return;
         }
 
-        SwingUtilities.invokeLater(new Runnable() {
+        SwingUtilities.invokeLater(new Runnable() { // добавление в очередь
             @Override
             public void run() {
-                frame = new JFrame("Гармонические колебания точки");
+                frame = new JFrame("Колебания точки");
                 frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                 frame.setLayout(new BorderLayout());
-                frame.setMinimumSize(new Dimension(700, 400));
+                frame.setMinimumSize(new Dimension(700, 400)); // Dimension хранит ширину и высоту
 
-                JPanel controlPanel = new JPanel(
-                        new FlowLayout(FlowLayout.CENTER, 10, 8)
-                );
+                JPanel controlPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 8));
 
-                controlPanel.setPreferredSize(new Dimension(700, 45));
-                controlPanel.setMinimumSize(new Dimension(700, 45));
+                controlPanel.setPreferredSize(new Dimension(700, 45)); // желаемый
+                controlPanel.setMinimumSize(new Dimension(700, 45)); // минимальный
 
                 controlPanel.add(new JLabel("Длина (q):"));
-
                 qField = new JTextField(String.valueOf(q), 6);
                 controlPanel.add(qField);
 
                 controlPanel.add(new JLabel("Частота (w):"));
-
                 wField = new JTextField(String.valueOf(w), 6);
                 controlPanel.add(wField);
 
@@ -235,7 +216,7 @@ public class Fourth {
                 frame.setLocationRelativeTo(null);
                 frame.setVisible(true);
 
-                timer = new Timer(40, new ActionListener() {
+                timer = new Timer(40, new ActionListener() { // mc,
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         t += 0.04;
@@ -249,8 +230,7 @@ public class Fourth {
     public void printStatus() {
         System.out.printf(
                 "Параметры: q = %.2f, w = %.2f, t = %.2f c | X(t) = %.2f | Запущено: %b%n",
-                q, w, t, calculateDistance(), isRunning
-        );
+                q, w, t, calculateDistance(), isRunning);
     }
 
     public void menu() {
