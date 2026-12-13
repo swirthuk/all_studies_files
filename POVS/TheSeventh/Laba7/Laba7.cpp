@@ -1,60 +1,46 @@
 #define STRICT
 #define WIN32_LEAN_AND_MEAN
 
-#define WIDTH 0.7
-#define HEIGHT 0.7
-#define BUTTON_INDENT 0
 #define BUTTON_COUNT 100
-#define BUTTON_HEIGHT 25
-#define BUTTON_WIDTH 140
-#define RADIO_WIDTH 160
-#define FIRST_BUTTON_ID 1000
-#define INITIAL_ROW 1
+#define INITIAL_ROW 2
+#define LEFT 20
+#define TOP 20
+#define ROW_H 30
+#define ROW_STEP 40
+#define ITEM_W 120
+#define GAP 20
 
 #include <Windows.h>
-#include "resource.h"
+#include "Resource.h"
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
 {
-    LPCTSTR szClass = TEXT("DiskTester32");
+    LPCTSTR szClass = TEXT("WinApiButtons7");
 
     WNDCLASS wc = {};
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInstance;
     wc.lpszClassName = szClass;
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    wc.lpszMenuName = MAKEINTRESOURCE(IDR_MENU1);
 
-    if (!RegisterClass(&wc))
-    {
-        return -1;
-    }
+    if (!RegisterClass(&wc)) return -1;
 
     int screenW = GetSystemMetrics(SM_CXSCREEN);
     int screenH = GetSystemMetrics(SM_CYSCREEN);
+    int width = screenW / 2, height = screenH / 2;
+    int x = (screenW - width) / 2, y = (screenH - height) / 2;
 
-    int winW = int(screenW * WIDTH);
-    int winH = int(screenH * HEIGHT);
+    HWND hWnd = CreateWindow(szClass, TEXT("Batons"), WS_OVERLAPPEDWINDOW | WS_VSCROLL | WS_CLIPCHILDREN, x, y, width, height, NULL, NULL, hInstance, NULL);
 
-    HWND hWnd = CreateWindow(szClass, szClass, WS_OVERLAPPEDWINDOW | WS_VSCROLL,
-        (screenW - winW) / 2, (screenH - winH) / 2, winW, winH,
-        NULL, NULL, hInstance, NULL);
-
-    if (!hWnd)
-    {
-        return -1;
-    }
+    if (!hWnd) return -1;
 
     ShowWindow(hWnd, nCmdShow);
 
-    MSG msg;
-
+    MSG msg = {};
     while (GetMessage(&msg, NULL, 0, 0))
-    {
         DispatchMessage(&msg);
-    }
 
     return 0;
 }
@@ -65,55 +51,92 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     {
     case WM_CREATE:
     {
-        // if (INITIAL_ROW < 1 || INITIAL_ROW > BUTTON_COUNT) return -1;
+        HINSTANCE hInstance = (HINSTANCE)GetWindowLongPtr(hWnd, GWLP_HINSTANCE);
         TCHAR buff[32];
 
         for (int i = 0; i < BUTTON_COUNT; i++)
         {
-            int buttonId = FIRST_BUTTON_ID + i * 2;
-            int y = BUTTON_INDENT + (BUTTON_HEIGHT + BUTTON_INDENT) * i;
+            int y = TOP + i * ROW_STEP;
 
-            wsprintf(buff, TEXT("Button%d"), i + 1);
-
-            if (!CreateWindow(TEXT("BUTTON"), buff, WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-                BUTTON_INDENT, y, BUTTON_WIDTH, BUTTON_HEIGHT, hWnd,
-                (HMENU)(INT_PTR)buttonId, GetModuleHandle(NULL), NULL))
-            {
+            wsprintf(buff, TEXT("Baton %d"), i + 1);
+            if (!CreateWindow(TEXT("BUTTON"), buff, WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, LEFT, y, ITEM_W, ROW_H, hWnd, (HMENU)(INT_PTR)(IDC_BUTTON_BASE + i), hInstance, NULL))
                 return -1;
-            }
 
-            wsprintf(buff, TEXT("RadioButton%d"), i + 1);
-
-            if (!CreateWindow(TEXT("BUTTON"), buff, WS_CHILD | WS_VISIBLE | BS_RADIOBUTTON,
-                BUTTON_WIDTH + 20, y, RADIO_WIDTH, BUTTON_HEIGHT, hWnd,
-                (HMENU)(INT_PTR)(buttonId + 1), GetModuleHandle(NULL), NULL))
-            {
+            wsprintf(buff, TEXT("Radiobaton %d"), i + 1);
+            if (!CreateWindow(TEXT("BUTTON"), buff, WS_CHILD | WS_VISIBLE | BS_RADIOBUTTON, LEFT + ITEM_W + GAP, y, ITEM_W, ROW_H, hWnd, (HMENU)(INT_PTR)(IDC_RADIO_BASE + i), hInstance, NULL))
                 return -1;
-            }
         }
 
-        int initialButtonId = FIRST_BUTTON_ID + (INITIAL_ROW - 1) * 2;
+        SendDlgItemMessage(hWnd, IDC_BUTTON_BASE + INITIAL_ROW, BM_SETSTATE, TRUE, 0);
+        SendDlgItemMessage(hWnd, IDC_RADIO_BASE + INITIAL_ROW, BM_SETCHECK, BST_CHECKED, 0);
 
-        SendDlgItemMessage(hWnd, initialButtonId, BM_SETSTATE, TRUE, 0);
-        SendDlgItemMessage(hWnd, initialButtonId + 1, BM_SETCHECK, BST_CHECKED, 0);
+        RECT rect;
+        GetClientRect(hWnd, &rect);
 
+        int visible = (rect.bottom - TOP - ROW_H) / ROW_STEP + 1;
+        if (visible < 1) visible = 1;
+        if (visible > BUTTON_COUNT) visible = BUTTON_COUNT;
+
+        SCROLLINFO si = {};
+        si.cbSize = sizeof(si);
+        si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
+        si.nMin = 0;
+        si.nMax = BUTTON_COUNT - 1;
+        si.nPage = visible;
+        si.nPos = 0;
+        SetScrollInfo(hWnd, SB_VERT, &si, TRUE);
+
+        SendMessage(hWnd, WM_SIZE, 0, 0);
         return 0;
     }
 
     case WM_SIZE:
     {
-        SCROLLINFO scrollinfo = {};
-        scrollinfo.cbSize = sizeof(scrollinfo);
-        scrollinfo.fMask = SIF_RANGE;
+        RECT rect;
+        GetClientRect(hWnd, &rect);
 
-        int clientH = HIWORD(lParam);
-        int contentHeight = BUTTON_COUNT * (BUTTON_HEIGHT + BUTTON_INDENT) - BUTTON_INDENT;
+        int visible = (rect.bottom - TOP - ROW_H) / ROW_STEP + 1;
+        if (visible < 1) visible = 1;
+        if (visible > BUTTON_COUNT) visible = BUTTON_COUNT;
 
-        scrollinfo.nMin = 0;
-        scrollinfo.nMax = contentHeight - clientH;
+        SCROLLINFO si = {};
+        si.cbSize = sizeof(si);
+        si.fMask = SIF_POS;
+        GetScrollInfo(hWnd, SB_VERT, &si);
 
-        SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
-        InvalidateRect(hWnd, NULL, TRUE);
+        int top = si.nPos;
+        int maxTop = BUTTON_COUNT - visible;
+
+        if (top < 0) top = 0;
+        if (top > maxTop) top = maxTop;
+
+        si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
+        si.nMin = 0;
+        si.nMax = BUTTON_COUNT - 1;
+        si.nPage = visible;
+        si.nPos = top;
+        SetScrollInfo(hWnd, SB_VERT, &si, TRUE);
+
+        for (HWND hChild = GetWindow(hWnd, GW_CHILD); hChild != NULL; hChild = GetWindow(hChild, GW_HWNDNEXT))
+        {
+            int id = GetDlgCtrlID(hChild);
+            int row, x;
+
+            if (id >= IDC_BUTTON_BASE && id < IDC_BUTTON_BASE + BUTTON_COUNT)
+                row = id - IDC_BUTTON_BASE, x = LEFT;
+            else if (id >= IDC_RADIO_BASE && id < IDC_RADIO_BASE + BUTTON_COUNT)
+                row = id - IDC_RADIO_BASE, x = LEFT + ITEM_W + GAP;
+            else
+                continue;
+
+            bool isVisible = row >= top && row < top + visible;
+            int y = isVisible ? TOP + (row - top) * ROW_STEP : TOP;
+
+            UINT flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
+            flags |= isVisible ? SWP_SHOWWINDOW : SWP_HIDEWINDOW;
+
+            SetWindowPos(hChild, NULL, x, y, 0, 0, flags);
+        }
 
         return 0;
     }
@@ -128,92 +151,94 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             return 0;
         }
 
-        if (HIWORD(wParam) == BN_CLICKED && lParam != 0)
+        if (HIWORD(wParam) != BN_CLICKED || lParam == 0)
+            break;
+
+        int row;
+
+        if (id >= IDC_BUTTON_BASE && id < IDC_BUTTON_BASE + BUTTON_COUNT)
+            row = id - IDC_BUTTON_BASE;
+        else if (id >= IDC_RADIO_BASE && id < IDC_RADIO_BASE + BUTTON_COUNT)
+            row = id - IDC_RADIO_BASE;
+        else
+            break;
+
+        int oldRow = -1;
+
+        for (int i = 0; i < BUTTON_COUNT; i++)
+            if (SendDlgItemMessage(hWnd, IDC_RADIO_BASE + i, BM_GETCHECK, 0, 0) == BST_CHECKED)
+            {
+                oldRow = i;
+                break;
+            }
+
+        if (oldRow != -1)
         {
-            int firstId = FIRST_BUTTON_ID;
-            int lastId = FIRST_BUTTON_ID + BUTTON_COUNT * 2;
-
-            if (id < firstId || id >= lastId)
-            {
-                return 0;
-            }
-
-            int oldButtonId = FIRST_BUTTON_ID;
-
-            for (int i = 0; i < BUTTON_COUNT; i++)
-            {
-                int buttonId = FIRST_BUTTON_ID + i * 2;
-
-                if (SendDlgItemMessage(hWnd, buttonId + 1, BM_GETCHECK, 0, 0) == BST_CHECKED)
-                {
-                    oldButtonId = buttonId;
-                    break;
-                }
-            }
-
-            int buttonId = firstId + (id - firstId) ;
-
-            SendDlgItemMessage(hWnd, oldButtonId, BM_SETSTATE, FALSE, 0);
-            SendDlgItemMessage(hWnd, oldButtonId + 1, BM_SETCHECK, BST_UNCHECKED, 0);
-
-            SendDlgItemMessage(hWnd, buttonId, BM_SETSTATE, TRUE, 0);
-            SendDlgItemMessage(hWnd, buttonId + 1, BM_SETCHECK, BST_CHECKED, 0);
+            SendDlgItemMessage(hWnd, IDC_BUTTON_BASE + oldRow, BM_SETSTATE, FALSE, 0);
+            SendDlgItemMessage(hWnd, IDC_RADIO_BASE + oldRow, BM_SETCHECK, BST_UNCHECKED, 0);
         }
 
+        SendDlgItemMessage(hWnd, IDC_BUTTON_BASE + row, BM_SETSTATE, TRUE, 0);
+        SendDlgItemMessage(hWnd, IDC_RADIO_BASE + row, BM_SETCHECK, BST_CHECKED, 0);
+
+        SCROLLINFO si = {};
+        si.cbSize = sizeof(si);
+        si.fMask = SIF_ALL;
+        GetScrollInfo(hWnd, SB_VERT, &si);
+
+        int top = si.nPos;
+        int visible = (int)si.nPage;
+        int maxTop = BUTTON_COUNT - visible;
+
+        if (row < top) top = row;
+        else if (row >= top + visible) top = row - visible + 1;
+
+        if (top < 0) top = 0;
+        if (top > maxTop) top = maxTop;
+
+        si.fMask = SIF_POS;
+        si.nPos = top;
+        SetScrollInfo(hWnd, SB_VERT, &si, TRUE);
+
+        SendMessage(hWnd, WM_SIZE, 0, 0);
         return 0;
     }
 
     case WM_VSCROLL:
     {
-        SCROLLINFO scrollinfo = {};
-        scrollinfo.cbSize = sizeof(scrollinfo);
-        scrollinfo.fMask = SIF_ALL;
-        GetScrollInfo(hWnd, SB_VERT, &scrollinfo);
+        SCROLLINFO si = {};
+        si.cbSize = sizeof(si);
+        si.fMask = SIF_ALL;
 
-        int oldPos = scrollinfo.nPos;
+        if (!GetScrollInfo(hWnd, SB_VERT, &si))
+            return 0;
+
+        int oldPos = si.nPos;
+        int newPos = oldPos;
+        int maxTop = BUTTON_COUNT - (int)si.nPage;
 
         switch (LOWORD(wParam))
         {
-        case SB_TOP:
-            scrollinfo.nPos = scrollinfo.nMin;
-            break;
-
-        case SB_BOTTOM:
-            scrollinfo.nPos = scrollinfo.nMax;
-            break;
-
-        case SB_LINEUP:
-            scrollinfo.nPos -= BUTTON_HEIGHT + BUTTON_INDENT;
-            break;
-
-        case SB_LINEDOWN:
-            scrollinfo.nPos += BUTTON_HEIGHT + BUTTON_INDENT;
-            break;
-
-        case SB_PAGEUP:
-            scrollinfo.nPos -= scrollinfo.nPage;
-            break;
-
-        case SB_PAGEDOWN:
-            scrollinfo.nPos += scrollinfo.nPage;
-            break;
-
+        case SB_TOP: newPos = 0; break;
+        case SB_BOTTOM: newPos = maxTop; break;
+        case SB_LINEUP: newPos--; break;
+        case SB_LINEDOWN: newPos++; break;
+        case SB_PAGEUP: newPos -= (int)si.nPage; break;
+        case SB_PAGEDOWN: newPos += (int)si.nPage; break;
         case SB_THUMBTRACK:
-        case SB_THUMBPOSITION:
-            scrollinfo.nPos = scrollinfo.nTrackPos;
-            break;
+        case SB_THUMBPOSITION: newPos = si.nTrackPos; break;
+        default: return 0;
         }
 
-        scrollinfo.fMask = SIF_POS;
+        if (newPos < 0) newPos = 0;
+        if (newPos > maxTop) newPos = maxTop;
+        if (newPos == oldPos) return 0;
 
-        SetScrollInfo(hWnd, SB_VERT, &scrollinfo, TRUE);
-        GetScrollInfo(hWnd, SB_VERT, &scrollinfo);
+        si.fMask = SIF_POS;
+        si.nPos = newPos;
+        SetScrollInfo(hWnd, SB_VERT, &si, TRUE);
 
-        if (scrollinfo.nPos != oldPos)
-        {
-            ScrollWindowEx(hWnd, 0, oldPos - scrollinfo.nPos, NULL, NULL, NULL, NULL, SW_SCROLLCHILDREN | SW_INVALIDATE);
-        }
-
+        SendMessage(hWnd, WM_SIZE, 0, 0);
         return 0;
     }
 

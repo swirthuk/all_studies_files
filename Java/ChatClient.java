@@ -33,7 +33,7 @@ public class ChatClient {
 
     public void setHost(String host) {
         if (host == null || host.isBlank()) {
-            throw new IllegalArgumentException("Адрес сервера не может быть пустым.");
+            System.out.println("Адрес сервера не может быть пустым.");
         }
 
         this.host = host;
@@ -45,7 +45,7 @@ public class ChatClient {
 
     public void setPort(int port) {
         if (port < 1 || port > 65535) {
-            throw new IllegalArgumentException("Некорректный номер порта.");
+            System.out.println("Некорректный номер порта.");
         }
 
         this.port = port;

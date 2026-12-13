@@ -28,7 +28,7 @@ public class ChatServer {
 
     public void setPort(int port) {
         if (port < 1 || port > 65535) {
-            throw new IllegalArgumentException("Некорректный номер порта.");
+            System.out.println("Некорректный номер порта.");
         }
 
         this.port = port;

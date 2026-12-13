@@ -29,8 +29,7 @@
               "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.rc - IDR_MENU1 - Menu",
               "RelativeToolTip": "Laba7\\Laba7.rc - IDR_MENU1 - Menu",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-01T14:44:18.212Z",
-              "EditorCaption": " - IDR_MENU1 - Menu"
+              "WhenOpened": "2026-12-01T14:44:18.212Z"
             },
             {
               "$type": "Document",
@@ -40,10 +39,11 @@
               "RelativeDocumentMoniker": "Laba7\\Laba7.cpp",
               "ToolTip": "D:\\All_studies_files\\POVS\\\u041F\u041E\u0412\u0421\\Laba7\\Laba7\\Laba7.cpp",
               "RelativeToolTip": "Laba7\\Laba7.cpp",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAE0AAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T14:42:44.568Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             }
           ]
         }

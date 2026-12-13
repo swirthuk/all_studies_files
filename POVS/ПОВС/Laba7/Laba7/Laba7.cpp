@@ -1,6 +1,6 @@
 ﻿#define WIDTH 0.7
 #define HEIGHT 0.7
-#define BUTTON_INDENT 0
+#define BUTTON_INDENT 2
 #define BUTTON_NUM 2600  
 #define BUTTON_HEIGHT 25
 #define BUTTON_WIDTH 100
@@ -16,7 +16,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
     LPCTSTR szClass = "DiskTester32";
-    WNDCLASS wc = { 0 };
+    WNDCLASS wc = {};
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInstance;
     wc.lpszClassName = szClass;
@@ -45,7 +45,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
     while (GetMessage(&msg, nullptr, 0, 0))
     {
-        TranslateMessage(&msg);
         DispatchMessage(&msg);
     }
 
@@ -61,7 +60,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         int k = 1;
         for (int i = 0; i < BUTTON_NUM; i += 2)
         {
-            if (2600 <= i) {
+            if (i >= 2600) {
                 MessageBox(hWnd, "Нельзя создать более 1300 кнопок.", "Ошибка", MB_OK | MB_ICONERROR);
                 DestroyWindow(hWnd);
                 break;

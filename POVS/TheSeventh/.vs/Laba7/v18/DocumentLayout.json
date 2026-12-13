@@ -5,6 +5,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Laba7.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D7C75975-9F3F-47E3-B2D2-D9E72BC73FD6}|Laba7\\Laba7.vcxproj|solutionrelative:Laba7\\Resource.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +18,22 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Resource.h",
+              "DocumentMoniker": "D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\resource.h",
+              "RelativeDocumentMoniker": "Laba7\\resource.h",
+              "ToolTip": "D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\resource.h",
+              "RelativeToolTip": "Laba7\\resource.h",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAswCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-12T10:09:26.271Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -24,10 +42,11 @@
               "RelativeDocumentMoniker": "Laba7\\Laba7.cpp",
               "ToolTip": "D:\\All_studies_files\\POVS\\TheSeventh\\Laba7\\Laba7.cpp",
               "RelativeToolTip": "Laba7\\Laba7.cpp",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAAYAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAkwPsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T14:42:44.568Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             }
           ]
         }
