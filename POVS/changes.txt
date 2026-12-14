@@ -1,222 +1,217 @@
+
 #define STRICT
 #define WIN32_LEAN_AND_MEAN
-#define TIMER_ID     1
-#define TIMER_DELAY  100   // мс (10 кадров в секунду)
-#define STEP_ANGLE   300   // 30 градусов (десятая доля градуса)
-#define STEP_HEIGHT  4     // Шаг изменения высоты шрифта
-#define MIN_HEIGHT   8     // Минимальная высота шрифта
-#define MAX_HEIGHT   200   // Максимальная высота шрифта
-#define WIN_SCALE_W  0.5   // Доля экрана по ширине
-#define WIN_SCALE_H  0.5   // Доля экрана по высоте
-#define AUTO_START   false // true - вращение стартует сразу при запуске
 
 #include <Windows.h>
-#include <stdlib.h>
-#include "Resource.h"
+#include <cstdlib>
 
-struct AppState {
-    LOGFONT lf;    // Параметры шрифта (меняются только угол и высота)
-    HFONT   hFont; // Дескриптор текущего шрифта
+#define N 400
+#define M 600
+
+#define IDM_EXIT 1001
+
+struct AppState
+{
+    BYTE (*pixels)[M];
+    POINT previous;
+    bool hasPrevious;
 };
 
-// Достаем состояние из окна (один раз, а не в каждом case)
-AppState* GetState(HWND hWnd)
+LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
 {
-    return (AppState*)::GetWindowLongPtr(hWnd, GWLP_USERDATA);
-}
+    WNDCLASS wc = {};
+    wc.lpfnWndProc = WindowProc;
+    wc.hInstance = hInstance;
+    wc.lpszClassName = TEXT("MouseTrail");
+    wc.hbrBackground = (HBRUSH)GetStockObject(WHITE_BRUSH);
 
-bool UpdateAppFont(AppState* pState)
-{
-    HFONT hNewFont = ::CreateFontIndirect(&pState->lf);
-    if (!hNewFont) {
-        return false;
-    }
-    if (pState->hFont) {
-        ::DeleteObject(pState->hFont);
-    }
-    pState->hFont = hNewFont;
-    return true;
-}
+    if (!RegisterClass(&wc))
+        return 0;
 
-bool SetRunning(HWND hWnd, bool run)
-{
-    if (run) {
-        if (!::SetTimer(hWnd, TIMER_ID, TIMER_DELAY, NULL)) {
-            return false;
-        }
-    }
-    else {
-        ::KillTimer(hWnd, TIMER_ID);
-    }
-
-    HMENU hMenu = ::GetMenu(hWnd);
-    ::EnableMenuItem(hMenu, ID_START, MF_BYCOMMAND | (run ? MF_GRAYED : MF_ENABLED));
-    ::EnableMenuItem(hMenu, IDM_STOP, MF_BYCOMMAND | (run ? MF_ENABLED : MF_GRAYED));
-    return true;
-}
-
-LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
-
-int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int nCmdShow)
-{
-    LPCTSTR szClass = TEXT("Tester");
-
-    WNDCLASS wndclass = {};
-    wndclass.style = CS_HREDRAW | CS_VREDRAW; // перерисовка при изменении размеров окна
-    wndclass.lpfnWndProc = WndProc;
-    wndclass.hInstance = hInstance;
-    wndclass.lpszClassName = szClass;
-    wndclass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    wndclass.lpszMenuName = MAKEINTRESOURCE(IDC_THEFIFTH);
-
-    if (!::RegisterClass(&wndclass)) {
-        return -1;
-    }
+    HMENU hMenu = CreateMenu();
+    AppendMenu(hMenu, MF_STRING, IDM_EXIT, TEXT("Выход"));
 
     AppState state = {};
-    state.lf.lfHeight = 40;
-    state.lf.lfWeight = FW_BOLD;
-    state.lf.lfCharSet = RUSSIAN_CHARSET;
-    state.lf.lfOutPrecision = OUT_TT_ONLY_PRECIS;
-    state.lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
-    state.lf.lfQuality = PROOF_QUALITY;
-    state.lf.lfPitchAndFamily = VARIABLE_PITCH | FF_SWISS;
-    //lstrcpyn(куда, откуда, максимум_символов_включая_ноль);
-    lstrcpyn(state.lf.lfFaceName, TEXT("Arial"), LF_FACESIZE);
+    state.pixels = new BYTE[N][M]();
 
-    const int screenW = ::GetSystemMetrics(SM_CXSCREEN);
-    const int screenH = ::GetSystemMetrics(SM_CYSCREEN);
-    const int winW = int(screenW * WIN_SCALE_W);
-    const int winH = int(screenH * WIN_SCALE_H);
-
-    HWND hWnd = ::CreateWindow(szClass, szClass,
+    HWND hWnd = CreateWindow(
+        wc.lpszClassName,
+        TEXT("След мыши"),
         WS_OVERLAPPEDWINDOW,
-        (screenW - winW) / 2, (screenH - winH) / 2, winW, winH,
-        NULL, NULL, hInstance, &state);
+        CW_USEDEFAULT, CW_USEDEFAULT,
+        900, 700,
+        NULL, hMenu, hInstance, &state
+    );
 
-    if (!hWnd) {
-        return -1;
+    if (!hWnd)
+    {
+        delete[] state.pixels;
+        DestroyMenu(hMenu);
+        return 0;
     }
 
-    ::ShowWindow(hWnd, nCmdShow);
+    ShowWindow(hWnd, nCmdShow);
 
-    MSG msg;
-    while (::GetMessage(&msg, NULL, 0, 0) > 0) {
-        ::DispatchMessage(&msg);
-    }
+    MSG msg = {};
 
-    return 0;
+    while (GetMessage(&msg, NULL, 0, 0))
+        DispatchMessage(&msg);
+
+    return (int)msg.wParam;
 }
 
-LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT CALLBACK WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-    switch (message) {
+    AppState* state = (AppState*)GetWindowLongPtr(hWnd, GWLP_USERDATA);
 
-    case WM_CREATE:
+    switch (uMsg)
     {
-        AppState* pState = (AppState*)((CREATESTRUCT*)lParam)->lpCreateParams;
-        ::SetWindowLongPtr(hWnd, GWLP_USERDATA, (LONG_PTR)pState);
+        case WM_CREATE:
+        {
+            CREATESTRUCT* pCreate = (CREATESTRUCT*)lParam;
 
-        if (!UpdateAppFont(pState)) {
-            return -1;
+            SetWindowLongPtr(
+                hWnd,
+                GWLP_USERDATA,
+                (LONG_PTR)pCreate->lpCreateParams
+            );
+
+            return 0;
         }
 
-        if (!SetRunning(hWnd, AUTO_START)) {
-            SetRunning(hWnd, false);
-        }
-        return 0;
-    }
+        case WM_COMMAND:
+        {
+            if (LOWORD(wParam) == IDM_EXIT)
+            {
+                DestroyWindow(hWnd);
+                return 0;
+            }
 
-    case WM_COMMAND:
-    {
-        switch (LOWORD(wParam)) {
-        case IDM_EXIT:
-            ::DestroyWindow(hWnd);
-            break;
-        case ID_START:
-            SetRunning(hWnd, true);
-            break;
-        case IDM_STOP:
-            SetRunning(hWnd, false);
             break;
         }
-        return 0;
-    }
 
-    case WM_TIMER:
-    {
-        AppState* pState = GetState(hWnd);
-        if (wParam == TIMER_ID && pState) {
-            pState->lf.lfEscapement = (pState->lf.lfEscapement + STEP_ANGLE) % 3600;
-            pState->lf.lfOrientation = pState->lf.lfEscapement;
+        case WM_MOUSEMOVE:
+        {
+            if (wParam & MK_LBUTTON)
+            {
+                int x = (short)LOWORD(lParam);
+                int y = (short)HIWORD(lParam);
 
-            UpdateAppFont(pState);
-            ::InvalidateRect(hWnd, NULL, TRUE);
-        }
-        return 0;
-    }
+                if (x > 0 && x < M - 1 && y > 0 && y < N - 1)
+                {
+                    HDC hdc = GetDC(hWnd);
 
-    case WM_LBUTTONUP:
-    {
-        AppState* pState = GetState(hWnd);
-        if (pState && pState->lf.lfHeight + STEP_HEIGHT <= MAX_HEIGHT) {
-            pState->lf.lfHeight += STEP_HEIGHT;
-            UpdateAppFont(pState);
-            ::InvalidateRect(hWnd, NULL, TRUE);
-        }
-        return 0;
-    }
+                    // Первый метод: установка текущего пикселя.
 
-    case WM_RBUTTONUP:
-    {
-        AppState* pState = GetState(hWnd);
-        if (pState && pState->lf.lfHeight - STEP_HEIGHT >= MIN_HEIGHT) {
-            pState->lf.lfHeight -= STEP_HEIGHT;
-            UpdateAppFont(pState);
-            ::InvalidateRect(hWnd, NULL, TRUE);
-        }
-        return 0;
-    }
+                    SetPixelV(hdc, x, y, RGB(0, 0, 0));
+                    state->pixels[y][x] = 1;
 
-    case WM_PAINT:
-    {
-        PAINTSTRUCT ps;
-        HDC hDC = ::BeginPaint(hWnd, &ps);
+                    // Второй метод: линейная интерполяция.
 
-        AppState* pState = GetState(hWnd);
-        if (pState && pState->hFont) {
-            RECT rcClient;
-            ::GetClientRect(hWnd, &rcClient);
+                    if (state->hasPrevious)
+                    {
+                        int dx = x - state->previous.x;
+                        int dy = y - state->previous.y;
 
-            ::SetBkMode(hDC, TRANSPARENT);
-            ::SetTextAlign(hDC, TA_CENTER | TA_BASELINE);
+                        int steps = max(abs(dx), abs(dy));
 
-            HFONT hOldFont = (HFONT)::SelectObject(hDC, pState->hFont);
+                        for (int i = 0; i <= steps; i++)
+                        {
+                            int px = state->previous.x + dx * i / steps;
+                            int py = state->previous.y + dy * i / steps;
 
-            const TCHAR szText[] = TEXT("Test string");
-            ::TextOut(hDC, rcClient.right / 2, rcClient.bottom / 2, szText, _countof(szText) - 1);
+                            if (px > 0 && px < M - 1 &&
+                                py > 0 && py < N - 1)
+                            {
+                                SetPixelV(hdc, px, py, RGB(0, 0, 0));
+                                state->pixels[py][px] = 1;
+                            }
+                        }
+                    }
 
-            ::SelectObject(hDC, hOldFont);
+                    ReleaseDC(hWnd, hdc);
+
+                    state->previous.x = x;
+                    state->previous.y = y;
+                    state->hasPrevious = true;
+                }
+                else
+                {
+                    state->hasPrevious = false;
+                }
+            }
+
+            return 0;
         }
 
-        ::EndPaint(hWnd, &ps);
-        return 0;
-    }
-
-    case WM_DESTROY:
-    {
-        ::KillTimer(hWnd, TIMER_ID);
-
-        AppState* pState = GetState(hWnd);
-        if (pState && pState->hFont) {
-            ::DeleteObject(pState->hFont);
-            pState->hFont = NULL;
+        case WM_LBUTTONUP:
+        {
+            state->hasPrevious = false;
+            return 0;
         }
 
-        ::PostQuitMessage(0);
-        return 0;
-    }
+        case WM_PAINT:
+        {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hWnd, &ps);
+
+            FillRect(hdc, &ps.rcPaint, (HBRUSH)GetStockObject(WHITE_BRUSH));
+
+            for (int y = 1; y < N - 1; y++)
+            {
+                for (int x = 1; x < M - 1; x++)
+                {
+                    if (state->pixels[y][x])
+                        SetPixelV(hdc, x, y, RGB(0, 0, 0));
+                }
+            }
+
+            Rectangle(hdc, 0, 0, M, N);
+
+            EndPaint(hWnd, &ps);
+            return 0;
+        }
+
+        case WM_SIZING:
+        {
+            WORD fwSide = (WORD)wParam;
+            LPRECT pRect = (LPRECT)lParam;
+
+            int minWidth = (int)(1.2 * M);
+            int minHeight = (int)(1.2 * N);
+
+            if (pRect->right - pRect->left < minWidth)
+            {
+                if (fwSide == WMSZ_LEFT ||
+                    fwSide == WMSZ_TOPLEFT ||
+                    fwSide == WMSZ_BOTTOMLEFT)
+                    pRect->left = pRect->right - minWidth;
+                else
+                    pRect->right = pRect->left + minWidth;
+            }
+
+            if (pRect->bottom - pRect->top < minHeight)
+            {
+                if (fwSide == WMSZ_TOP ||
+                    fwSide == WMSZ_TOPLEFT ||
+                    fwSide == WMSZ_TOPRIGHT)
+                    pRect->top = pRect->bottom - minHeight;
+                else
+                    pRect->bottom = pRect->top + minHeight;
+            }
+
+            return TRUE;
+        }
+
+        case WM_DESTROY:
+        {
+            delete[] state->pixels;
+            PostQuitMessage(0);
+            return 0;
+        }
     }
 
-    return ::DefWindowProc(hWnd, message, wParam, lParam);
+    return DefWindowProc(hWnd, uMsg, wParam, lParam);
 }
